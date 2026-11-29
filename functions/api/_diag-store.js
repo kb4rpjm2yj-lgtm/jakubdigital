@@ -84,11 +84,6 @@ export async function saveLead(env, data) {
     return result && result.success !== false;
   } catch (error) {
     console.error('saveLead failed', error && error.message);
-    try {
-      await env.DB.prepare('INSERT INTO debug_logs (message) VALUES (?1)')
-        .bind('saveLead: ' + String(error && error.message || error).slice(0, 400))
-        .run();
-    } catch (e) {}
     return false;
   }
 }

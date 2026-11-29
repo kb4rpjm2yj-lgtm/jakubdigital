@@ -220,10 +220,9 @@ export async function onRequestPost(context) {
     try {
       const diagnostic = payload.diagnostic && typeof payload.diagnostic === 'object' ? payload.diagnostic : null;
       if (diagnostic) await saveSession(env, diagnostic, source || null);
-      globalThis.__dbMarker = await saveLead(env, { name, email, company, phone, websiteUrl, message, timing, budget, source, diagnostic });
+      await saveLead(env, { name, email, company, phone, websiteUrl, message, timing, budget, source, diagnostic });
     } catch (dbError) {
       console.error('db store failed', dbError && dbError.message);
-      try { await env.DB.prepare('INSERT INTO debug_logs (message) VALUES (?1)').bind(String(dbError && dbError.message || dbError).slice(0, 500)).run(); } catch (e) {}
     }
 
     return json({ ok: true });
