@@ -180,11 +180,11 @@
   ]
 }
 </script>
-<script src="/analytics.js?v=14"></script>
+<script src="/analytics.js?v=17"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L9LH3NKXZY"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/site.css?v=14">
+<link rel="stylesheet" href="/assets/css/site.css?v=17">
 
 
 <script type="application/ld+json">
@@ -524,24 +524,49 @@
  <div class="diag-modal">
   <div class="diag-top">
    <div class="diag-brand">Jakub<span>Digital</span>. / 30sekundová výzva</div>
-   <button class="modal-close" id="diagClose" type="button" aria-label="Zavřít hru">×</button>
+   <div class="diag-tools">
+    <button class="diag-sound" id="diagSound" type="button" aria-pressed="false" aria-label="Zapnout zvuk" title="Zvuk">♪</button>
+    <button class="modal-close" id="diagClose" type="button" aria-label="Zavřít hru">×</button>
+   </div>
   </div>
+  <canvas class="diag-canvas" id="diagCanvas" aria-hidden="true"></canvas>
   <div class="diag-sr" aria-live="polite" id="diagLive"></div>
 
   <div class="diag-screen active" data-screen="intro">
-   <div class="diag-30" aria-hidden="true">30</div>
-   <h2>Dejte mi 30 sekund.</h2>
-   <p>Zjistíme, co vám může ulehčit práci. Nemusíte vědět, jestli potřebujete web, obsah, fotografie, automatizaci nebo jen někoho na digitální agendu.</p>
-   <div class="diag-actions">
-    <button class="btn btn-primary" type="button" id="diagStart">Spustit 30sekundovou výzvu</button>
-    <button class="diag-link" type="button" id="diagNoTimer">Chci to bez časomíry</button>
+   <div class="diag-hero">
+    <div class="diag-ring" aria-hidden="true">
+     <svg viewBox="0 0 120 120" role="presentation">
+      <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+      <circle class="ring-fill" cx="60" cy="60" r="54"></circle>
+     </svg>
+     <span class="diag-ring-num">30</span>
+     <span class="diag-ring-label">sekund</span>
+    </div>
+    <div class="diag-hero-copy">
+     <h2>Dejte mi 30 sekund.</h2>
+     <p>Zjistíme, co vám může ulehčit práci. Nemusíte vědět, jestli potřebujete web, obsah, fotografie, automatizaci nebo jen někoho na digitální agendu.</p>
+     <div class="diag-modes">
+      <button class="diag-mode diag-mode--quick" type="button" id="diagStart">
+       <span class="diag-mode-title">Rychlá výzva</span>
+       <span class="diag-mode-sub">4 otázky · 30 sekund · s časomírou</span>
+       <span class="diag-mode-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="diag-mode" type="button" id="diagDeep">
+       <span class="diag-mode-title">Důkladná analýza</span>
+       <span class="diag-mode-sub">6 otázek · bez časomíry · přesnější</span>
+       <span class="diag-mode-arrow" aria-hidden="true">→</span>
+      </button>
+     </div>
+     <p class="diag-fine">Bez registrace. Bez závazků. Výsledek uvidíte hned.</p>
+    </div>
    </div>
-   <p class="diag-fine">Bez registrace. Bez závazků. Jen pár kliknutí.</p>
   </div>
 
   <div class="diag-screen" data-screen="question">
    <div class="diag-bar"><div class="diag-progress" id="diagProgress"></div></div>
+   <div class="diag-steps" id="diagSteps" aria-hidden="true"></div>
    <div class="diag-status"><span id="diagCounter">Otázka 1 ze 4</span><span class="diag-timer" id="diagTimer" aria-hidden="true">30</span></div>
+   <button class="diag-back" id="diagBack" type="button" hidden>← Zpět</button>
    <div class="diag-timerbar" aria-hidden="true"><span id="diagTimerBar"></span></div>
    <h2 id="diagQuestion"></h2>
    <div class="diag-options" id="diagOptions" role="group" aria-labelledby="diagQuestion"></div>
@@ -561,7 +586,7 @@
 
   <div class="diag-screen" data-screen="result">
    <div class="diag-topline">
-    <div class="diag-chip">Doporučená oblast: <strong id="resultService"></strong></div>
+    <div class="diag-chip"><span>Doporučená oblast</span><strong id="resultService"></strong></div>
     <span class="diag-confidence" id="resultConfidence"></span>
    </div>
    <h2 id="resultTitle"></h2>
@@ -572,11 +597,17 @@
     <p id="resultStep"></p>
    </div>
    <p class="diag-scope" id="resultScope" hidden></p>
+   <div class="diag-price" id="resultPrice" hidden></div>
+   <div class="diag-tip" id="resultTip" hidden></div>
    <p class="diag-secondary" id="resultSecondary" hidden></p>
    <p class="diag-note" id="resultIncomplete" hidden></p>
    <div class="diag-result-actions">
-    <button class="btn btn-primary" type="button" id="resultStartLead"><span id="resultCta">Probrat další krok</span></button>
+    <button class="btn btn-primary" type="button" id="resultStartLead"><span id="resultCta">Probrat to se mnou</span></button>
+    <button class="btn btn-outline" type="button" id="resultDeep">Zpřesnit výsledek</button>
     <button class="btn btn-outline" type="button" id="resultRetry">Zkusit znovu</button>
+   </div>
+   <div class="diag-gain" aria-label="Co jste získali">
+    <span>diagnóza potřeby</span> <span>první krok</span> <span>orientační rozsah</span>
    </div>
    <p class="diag-note">Výsledek je orientační, ne diagnóza. Rozhoduje až společný rozhovor.</p>
   </div>
@@ -619,8 +650,9 @@
   </div>
  </div>
 </div>
-<script src="/assets/js/site.js?v=14" defer></script>
-<script src="/assets/js/track.js?v=14" defer></script>
-<script src="/assets/js/game.js?v=14" defer></script>
+<script src="/assets/js/site.js?v=17" defer></script>
+<script src="/assets/js/track.js?v=17" defer></script>
+<script src="/assets/js/game-fx.js?v=17" defer></script>
+<script src="/assets/js/game.js?v=17" defer></script>
 </body>
 </html>

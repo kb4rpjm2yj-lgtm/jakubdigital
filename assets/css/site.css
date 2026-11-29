@@ -993,3 +993,87 @@ body.modal-open .mobile-cta{display:none}
 .diag-scope{font-size:12px;color:var(--muted);margin:0 0 12px}
 .diag-inline-hint{font-size:11.5px;color:var(--orange-dark);font-weight:700;margin:10px 0 0}
 .diag-option.is-picked{border-color:var(--orange);background:#fff0e9;transform:scale(.995)}
+
+/* ==========================================================================
+   Hra „30 sekund“ v3 — herní plocha, 3D karty, ring, progres, odhalení
+   ========================================================================== */
+.diag-modal{position:relative;perspective:1200px}
+.diag-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.9}
+.diag-modal > .diag-top,.diag-modal > .diag-screen,.diag-modal > .diag-sr{position:relative;z-index:1}
+.diag-tools{display:flex;align-items:center;gap:8px}
+.diag-sound{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:16px;display:grid;place-items:center;transition:border-color .2s,color .2s,background .2s}
+.diag-sound:hover{border-color:var(--orange);color:var(--orange-dark)}
+.diag-sound[aria-pressed="true"]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+
+/* úvod — ring + dva režimy */
+.diag-hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.diag-ring{position:relative;width:150px;height:150px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.diag-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.diag-ring .ring-track{fill:none;stroke:var(--line);stroke-width:6}
+.diag-ring .ring-fill{fill:none;stroke:var(--orange);stroke-width:6;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:0;animation:ringSweep 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ringSweep{from{stroke-dashoffset:339.3}to{stroke-dashoffset:0}}
+.diag-ring-num{font-family:var(--display);font-weight:750;font-size:46px;line-height:1;letter-spacing:-.06em;color:var(--ink)}
+.diag-ring-label{font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.diag-hero-copy h2{font-size:clamp(28px,4.6vw,38px);margin:0 0 8px}
+.diag-hero-copy > p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0 0 16px;max-width:46ch}
+.diag-modes{display:grid;gap:9px;margin:0 0 12px;max-width:470px}
+.diag-mode{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:#fffefa;border-radius:14px;padding:13px 15px;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;transform-style:preserve-3d}
+.diag-mode:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:0 12px 26px rgba(27,39,35,.08)}
+.diag-mode--quick{background:var(--ink);border-color:var(--ink);color:#f4f3eb}
+.diag-mode--quick:hover{background:#243530;border-color:var(--orange)}
+.diag-mode-title{grid-column:1;grid-row:1;font-family:var(--display);font-weight:750;font-size:16px;letter-spacing:-.03em}
+.diag-mode-sub{grid-column:1;grid-row:2;font-size:11px;color:var(--muted);margin-top:3px}
+.diag-mode--quick .diag-mode-sub{color:#b4c0b5}
+.diag-mode-arrow{grid-column:2;grid-row:1/3;font-size:18px;color:var(--orange);justify-self:end}
+
+/* otázky — kroky, 3D karty, nástup */
+.diag-steps{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 12px}
+.diag-steps span{font-size:9.5px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;transition:background .2s,color .2s,border-color .2s}
+.diag-steps span.done{color:var(--ink);border-color:rgba(27,39,35,.28);background:rgba(27,39,35,.04)}
+.diag-steps span.current{color:#fff;background:var(--orange-dark);border-color:var(--orange-dark)}
+.diag-option{will-change:transform}
+.diag-screen.active .diag-option{animation:optIn .32s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes optIn{from{opacity:0;transform:translateY(10px) rotateX(-6deg)}to{opacity:1;transform:none}}
+.diag-option.is-picked{animation:cardPick .28s ease both;border-color:var(--orange);background:#fff0e9}
+@keyframes cardPick{0%{transform:scale(1)}45%{transform:scale(.97) rotateX(3deg)}100%{transform:scale(1)}}
+
+/* odhalení výsledku */
+.diag-screen.active[data-screen="result"] > *{animation:revealUp .5s cubic-bezier(.2,.7,.2,1) both}
+.diag-screen.active[data-screen="result"] > *:nth-child(1){animation-delay:0ms}
+.diag-screen.active[data-screen="result"] > *:nth-child(2){animation-delay:60ms}
+.diag-screen.active[data-screen="result"] > *:nth-child(3){animation-delay:110ms}
+.diag-screen.active[data-screen="result"] > *:nth-child(4){animation-delay:160ms}
+.diag-screen.active[data-screen="result"] > *:nth-child(5){animation-delay:210ms}
+.diag-screen.active[data-screen="result"] > *:nth-child(6){animation-delay:250ms}
+@keyframes revealUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.diag-gain{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.diag-gain span{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#3f4b44;background:#eef1e4;border-radius:999px;padding:5px 10px}
+
+@media (max-width:760px){
+  .diag-hero{grid-template-columns:1fr;gap:14px;justify-items:start}
+  .diag-ring{width:112px;height:112px}
+  .diag-ring-num{font-size:36px}
+  .diag-ring-label{font-size:9px}
+  .diag-modes{max-width:none}
+  .diag-screen.active .diag-option{animation:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .diag-ring .ring-fill{animation:none}
+  .diag-screen.active .diag-option,.diag-screen.active[data-screen="result"] > *,.diag-mode{animation:none!important;transition:none}
+  .diag-canvas{display:none}
+}
+
+/* ---------- hra v3: cena, tip, zpět ---------- */
+.diag-price{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(184,67,42,.28);background:#fdf4ef;border-radius:12px;font-size:12.5px;line-height:1.55;color:#4a332b}
+.diag-price strong{display:block;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-dark);margin-bottom:4px}
+.diag-tip{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);background:#fffefa;border-radius:12px;font-size:12.5px;line-height:1.55;color:#3b4740}
+.diag-tip strong{display:block;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.diag-back{align-self:flex-start;margin:-6px 0 8px;border:0;background:transparent;padding:6px 0;font-size:11.5px;font-weight:750;color:var(--muted);cursor:pointer;min-height:44px}
+.diag-back:hover{color:var(--orange-dark)}
+#resultDeep[hidden]{display:none}
+
+/* ---------- výsledek: štítek oblasti jako blok ---------- */
+.diag-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--lime);color:var(--ink);border-radius:13px;padding:9px 13px;margin:0}
+.diag-chip span{font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#4b5a3c}
+.diag-chip strong{font-family:var(--display);font-weight:750;font-size:15px;line-height:1.15;letter-spacing:-.02em}
+@media (max-width:520px){.diag-chip{display:flex;width:100%}}
