@@ -903,3 +903,80 @@ body.modal-open #cookie-bar{display:none!important}
 
 /* pátý pilíř: doplnit barvu, aby řada pěti karet byla vyvážená */
 .pillar-card:nth-child(5){background:#e4ddef}
+
+/* ==========================================================================
+   Diagnostická hra „30 sekund“ (modal, otázky, výsledek, poptávka)
+   ========================================================================== */
+.diag-backdrop{display:none;position:fixed;inset:0;z-index:120;background:rgba(13,21,18,.72);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+.diag-backdrop.open{display:flex}
+.diag-modal{width:min(720px,100%);max-height:min(94vh,900px);overflow:auto;background:#f8f7f1;color:var(--ink);border-radius:24px;box-shadow:0 30px 100px rgba(0,0,0,.32);padding:26px 30px 30px;overscroll-behavior:contain}
+.diag-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.diag-brand{font-family:var(--display);font-weight:750;font-size:16px;letter-spacing:-.04em}
+.diag-brand span{color:var(--orange)}
+.diag-screen{display:none}
+.diag-screen.active{display:block;animation:diagIn .22s ease}
+@keyframes diagIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.diag-screen h2{font-family:var(--display);font-size:clamp(26px,4vw,36px);line-height:1.04;letter-spacing:-.05em;margin:0 0 10px}
+.diag-screen > p{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 16px;max-width:54ch}
+.diag-30{font-family:var(--display);font-weight:750;font-size:clamp(84px,17vw,132px);line-height:.82;letter-spacing:-.07em;color:var(--orange-text);margin:4px 0 14px}
+.diag-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:20px 0 12px}
+.diag-link{border:0;background:transparent;padding:10px 2px;font-size:12.5px;font-weight:750;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.diag-link:hover{color:var(--orange-dark)}
+.diag-fine{font-size:11px !important;color:#7b857e !important;margin:10px 0 0 !important}
+.diag-bar{height:5px;border-radius:5px;background:#deded5;overflow:hidden;margin:2px 0 12px}
+.diag-progress{height:100%;width:0;background:var(--orange);border-radius:5px;transition:width .25s ease}
+.diag-status{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.diag-timer{font-family:var(--display);font-size:20px;letter-spacing:-.04em;color:var(--ink);min-width:2ch;text-align:right}
+.diag-timer.is-low{color:#b3261e}
+.diag-timerbar{height:3px;border-radius:3px;background:#deded5;overflow:hidden;margin:-8px 0 16px}
+.diag-timerbar span{display:block;height:100%;width:100%;background:var(--orange);transition:width 1s linear}
+.diag-options{display:grid;gap:9px;margin:6px 0 4px}
+.diag-option{display:flex;align-items:center;gap:13px;text-align:left;border:1px solid var(--line);background:#fffefa;border-radius:14px;padding:14px 15px;font-size:13.5px;line-height:1.45;font-weight:650;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.diag-option:hover,.diag-option:focus-visible{border-color:var(--orange);background:#fff4ee;transform:translateY(-1px)}
+.diag-key{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:#e9eddf;font-family:var(--display);font-weight:750;font-size:14px;color:var(--ink)}
+.diag-option:hover .diag-key{background:var(--orange);color:#fff}
+.diag-timeout-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.diag-chip{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;margin:0 0 14px}
+.diag-result-text{font-size:14.5px;line-height:1.65;color:#3b4740;margin:0 0 12px}
+.diag-secondary{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+.diag-result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.diag-note{font-size:11px;color:#7b857e;margin-top:14px}
+.diag-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.diag-modal .form-fields{grid-template-columns:1fr 1fr}
+.diag-modal .field{margin-bottom:11px}
+.diag-modal .consent-row{margin:4px 0 2px}
+.diag-modal .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.diag-screen .success-mark{margin-bottom:14px}
+.diag-modal .result-contact{grid-template-columns:1fr 1fr}
+body.modal-open .mobile-cta{display:none}
+
+@media (max-width:760px){
+  .diag-backdrop{padding:0;align-items:flex-end}
+  .diag-modal{width:100%;max-height:94vh;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+  .diag-options{grid-template-columns:1fr}
+  .diag-option{padding:13px 13px;font-size:13px;min-height:56px}
+  .diag-30{font-size:clamp(76px,24vw,110px)}
+  .diag-modal .form-fields{grid-template-columns:1fr}
+  .diag-modal .result-contact{grid-template-columns:1fr}
+  .diag-actions .btn,.diag-result-actions .btn{width:100%}
+  .diag-link{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .diag-screen.active{animation:none}
+  .diag-progress,.diag-option,.diag-timerbar span{transition:none}
+}
+
+/* ---------- herní sekce a ceník: doplňky ---------- */
+.diag-panel{grid-template-columns:.95fr 1.05fr}
+.diag-intro{display:flex;flex-direction:column;justify-content:space-between}
+.diag-big{font-family:var(--display);font-weight:750;font-size:clamp(58px,7.4vw,92px);line-height:.8;letter-spacing:-.06em;color:var(--lime);margin:0 0 18px}
+.diag-intro .funnel-foot{margin-top:26px}
+.diag-preview .preview-steps{margin-bottom:18px}
+.price-disclaimer{font-size:11.5px;line-height:1.6;color:var(--muted);margin:16px 0 0;max-width:78ch}
+@media (max-width:760px){
+  .diag-big{font-size:clamp(52px,15vw,76px)}
+}
+
+/* ---------- dotykové cíle ≥44 px (přístupnost) ---------- */
+.modal-close{width:44px;height:44px}
+.diag-link{min-height:44px;display:inline-flex;align-items:center}

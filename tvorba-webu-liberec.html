@@ -2,19 +2,19 @@
 <html lang="cs">
 <head>
 <!-- Google Analytics 4 (Consent Mode v2) — logika v /analytics.js -->
-<script src="/analytics.js?v=9"></script>
+<script src="/analytics.js?v=12"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L9LH3NKXZY"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tvorba webových stránek v Liberci na míru | Jakub Digital</title>
-<meta name="description" content="Tvorba webových stránek v Liberci a okolí. Weby na míru od 18 900 Kč, hotovo za 7 dní až 3 týdny. Webdesign, texty, SEO a viditelnost v AI. Osobní přístup.">
+<meta name="description" content="Tvorba webových stránek v Liberci a okolí. Weby na míru od 18 900 Kč, hotovo za 7 dní až 3 týdny. Webdesign, texty, technické SEO a strukturovaná data. Osobní přístup.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jakubdigital.cz/tvorba-webu-liberec">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="Jakub Digital">
 <meta property="og:title" content="Tvorba webových stránek v Liberci na míru">
-<meta property="og:description" content="Weby na míru od 18 900 Kč, hotovo za 7 dní až 3 týdny. Webdesign, texty, SEO a viditelnost v AI.">
+<meta property="og:description" content="Weby na míru od 18 900 Kč, hotovo za 7 dní až 3 týdny. Webdesign, texty, technické SEO a strukturovaná data.">
 <meta property="og:url" content="https://jakubdigital.cz/tvorba-webu-liberec">
 <meta property="og:image" content="https://jakubdigital.cz/img/og/tvorba-webu-liberec.png">
 <meta property="og:image:width" content="1200">
@@ -34,18 +34,19 @@
   "makesOffer": [
     {"@type": "Offer", "name": "Jednostránkový web", "price": "18900", "priceCurrency": "CZK"},
     {"@type": "Offer", "name": "Web na míru (3–5 stránek)", "price": "26900", "priceCurrency": "CZK"},
-    {"@type": "Offer", "name": "Web pro profesionály (5–7 stránek)", "price": "36900", "priceCurrency": "CZK"}
+    {"@type": "Offer", "name": "Web pro profesionály (5–7 stránek)", "price": "36900", "priceCurrency": "CZK"},
+    {"@type": "Offer", "name": "Produktová fotografie", "price": "3900", "priceCurrency": "CZK"}
   ]
 }
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f4f2eb">
-<link rel="stylesheet" href="/assets/css/site.css?v=9">
-<link rel="stylesheet" href="/assets/css/content.css?v=9">
+<link rel="stylesheet" href="/assets/css/site.css?v=12">
+<link rel="stylesheet" href="/assets/css/content.css?v=12">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tvorba webových stránek v Liberci na míru">
-<meta name="twitter:description" content="Weby na míru od 18 900 Kč, hotovo za 7 dní až 3 týdny. Webdesign, texty, SEO a viditelnost v AI.">
+<meta name="twitter:description" content="Weby na míru od 18 900 Kč, hotovo za 7 dní až 3 týdny. Webdesign, texty, technické SEO a strukturovaná data.">
 <meta name="twitter:image" content="https://jakubdigital.cz/img/og/tvorba-webu-liberec.png">
 </head>
 <body class="page-content">
@@ -55,17 +56,15 @@
 <div class="nav-wrap">
   <div class="container nav">
     <a class="brand" href="/" aria-label="JakubDigital – úvod"><span class="brand-mark">J</span><span>Jakub<span>Digital</span>.</span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Hlavní navigace">
-      <a href="/#sluzby">Služby</a>
+    <nav class="nav-links" id="navLinks" aria-label="Hlavní navigace"><a href="/#sluzby">Služby</a>
+      <a href="/#produkty">Produkty</a>
+      <a href="/#proces">Proces</a>
       <a href="/#cenik">Ceník</a>
-      <a href="/#fotografie">Fotografie</a>
-      <a href="/rezervace-a-portaly">Rezervace a portály</a>
       <a href="/#ukazky">Ukázky</a>
       <a href="/clanky/">Články</a>
-      <a href="/o-mne">O mně</a>
-    </nav>
+      <a href="/o-mne">O mně</a></nav>
     <div class="nav-actions">
-      <a class="btn btn-primary" href="/#poptavka">Nezávazná poptávka</a>
+      <a class="btn btn-primary" href="/#poptavka" data-track="cta_diag_header">Dejte mi 30 sekund</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -96,26 +95,35 @@
     <ul>
       <li><strong>Web na míru</strong> — návrh, texty, struktura, nasazení. Žádná šablona, kterou má soused.</li>
       <li><strong>Funguje na mobilu</strong> — většina lidí dnes prohlíží z telefonu.</li>
-      <li><strong>Najdou vás</strong> — základní SEO nastavení a metadata. Na Googlu i v AI.</li>
+      <li><strong>Technické základy</strong> — metadata, strukturovaná data, sitemap a srozumitelná struktura stránek, aby webu rozuměly vyhledávače i AI nástroje. Pozice ve vyhledávání ani doporučení AI neslibuji — dělám poctivý základ, na kterém se dá stavět.</li>
       <li><strong>Rychlost</strong> — jednostránkový web za 5–7 dní, menší do 2 týdnů. Když je potřeba, zvládnu to i za 5 dní.</li>
       <li><strong>Podpora po spuštění</strong> — nezmizím, když web předám. Když něco spadne, opravím to.</li>
-      <li><strong>Fotky na míru</strong> — nafotím provozovnu a portrét přímo pro váš web. Žádné stock obrázky, které má každý druhý.</li>
+      <li><strong>Produktová fotografie</strong> — nafotím produkt, detail a provozovnu přímo pro váš web. Žádné stock obrázky, které má každý druhý. Cena od 3 900 Kč.</li>
     </ul>
 
     <h2>Ceny</h2>
     <table class="table--stack">
       <tr><th>Služba</th><th>Co dostanete</th><th>Cena</th></tr>
-      <tr><td data-label="Služba">Jednostránkový web</td><td data-label="Co dostanete">Návrh, texty, tvorba, nasazení</td><td data-label="Cena" class="price">od 18 900 Kč</td></tr>
-      <tr><td data-label="Služba">Web na míru (3–5 stránek)</td><td data-label="Co dostanete">Návrh, texty, tvorba, nasazení, zaškolení</td><td data-label="Cena" class="price">od 26 900 Kč</td></tr>
-      <tr><td data-label="Služba">Web pro profesionály (5–7 stránek)</td><td data-label="Co dostanete">Vše výše + struktura, SEO základy</td><td data-label="Cena" class="price">od 36 900 Kč</td></tr>
-      <tr><td data-label="Služba">Produktová fotografie</td><td data-label="Co dostanete">Portrét, provozovna, produkt — 20–60 upravených fotek</td><td data-label="Cena" class="price">3 900–5 900 Kč</td></tr>
-      <tr><td data-label="Služba">Obsah a sítě — Start</td><td data-label="Co dostanete">8 příspěvků, 1 platforma, komentáře 3× týdně, report</td><td data-label="Cena" class="price">6 900 Kč/měs</td></tr>
-      <tr><td data-label="Služba">Obsah a sítě — Plus</td><td data-label="Co dostanete">12 příspěvků, 2 platformy, 4 reels, komentáře denně, report</td><td data-label="Cena" class="price">9 900 Kč/měs</td></tr>
-      <tr><td data-label="Služba">Kompletní péče</td><td data-label="Co dostanete">Web care + sítě Plus + GEO monitoring</td><td data-label="Cena" class="price">12 900 Kč/měs</td></tr>
-      <tr><td data-label="Služba">Viditelnost v AI (GEO)</td><td data-label="Co dostanete">Audit + úprava webu, aby mu AI chatboty lépe rozuměly</td><td data-label="Cena" class="price">od 6 900 Kč</td></tr>
+      <tr><td data-label="Služba">Jednostránkový web</td><td data-label="Co dostanete">Návrh, texty, tvorba, nasazení, technické základy a zaškolení</td><td data-label="Cena" class="price">od 18 900 Kč</td></tr>
+      <tr><td data-label="Služba">Web na míru (3–5 stránek)</td><td data-label="Co dostanete">Návrh, texty, tvorba, nasazení, technické základy, zaškolení</td><td data-label="Cena" class="price">od 26 900 Kč</td></tr>
+      <tr><td data-label="Služba">Web pro profesionály (5–7 stránek)</td><td data-label="Co dostanete">Vše výše + struktura, metadata, strukturovaná data</td><td data-label="Cena" class="price">od 36 900 Kč</td></tr>
+      <tr><td data-label="Služba">Produktová fotografie</td><td data-label="Co dostanete">Produkt, detail, varianta, provozovna — včetně výběru a úprav</td><td data-label="Cena" class="price">od 3 900 Kč</td></tr>
+      <tr><td data-label="Služba">Obsah, katalogy a e-commerce podpora</td><td data-label="Co dostanete">Texty, produktové popisy, vkládání produktů, kontrola katalogu — měsíční kapacita</td><td data-label="Cena" class="price">od 6 900 Kč/měs</td></tr>
+      <tr><td data-label="Služba">Péče o web</td><td data-label="Co dostanete">Dohled, zálohy, drobné úpravy, rychlost a bezpečnost</td><td data-label="Cena" class="price">od 1 900 Kč/měs</td></tr>
+      <tr><td data-label="Služba">AI, automatizace, digitální asistence</td><td data-label="Co dostanete">Automatizace rutiny, AI asistenti, digitální agenda a podpora v domluveném rozsahu</td><td data-label="Cena" class="price">podle rozsahu</td></tr>
+      <tr><td data-label="Služba">Konzultace a školení</td><td data-label="Co dostanete">Praktické školení AI a digitálních nástrojů, konzultace k webu a obsahu</td><td data-label="Cena" class="price">podle rozsahu</td></tr>
     </table>
     <p>Ceny jsou konečné — nejsem plátce DPH, takže se k nim nic nepřičítá.</p>
-    <p class="note">Specializuji se na prezentační weby, obsah, sociální sítě, fotky a GEO. E-shopy a PPC nedělám — když je potřebujete, doporučím vám specialistu. <a href="/obsah-a-site">Více o obsahu a sítích →</a></p>
+
+    <h2>Co je v ceně a co je příplatek</h2>
+    <ul>
+      <li><strong>V ceně webu:</strong> návrh, texty, tvorba, nasazení, technické základy (metadata, strukturovaná data, sitemap), zaškolení a dvě kola revizí.</li>
+      <li><strong>V ceně není:</strong> doména a hosting (platíte přímo poskytovateli), placené fotografie a licence, copywriting nad rámec dohodnutého rozsahu, překlady a placená reklama.</li>
+      <li><strong>Příplatek podle rozsahu:</strong> produktová fotografie, další jazyková mutace, napojení na externí systémy, AI automatizace, digitální asistence a školení. Vždy předem nacením písemně.</li>
+      <li><strong>Viditelnost v AI</strong> není samostatná položka s cenou — je součástí technických základů každého webu.</li>
+    </ul>
+
+    <p class="note">Specializuji se na prezentační weby, produktovou fotografii, obsah a katalogy, AI automatizaci a digitální podporu. Stavbu e-shopů a PPC nedělám — s produktovým obsahem a katalogem ale pomoct umím. <a href="/obsah-a-site">Více o obsahu, katalozích a e-commerce podpoře →</a></p>
 
     <h2>Jak to probíhá</h2>
     <ol>
@@ -125,7 +133,7 @@
       <li><strong>Nasazení a zaškolení</strong> — web běží, vy víte, jak ho používat.</li>
     </ol>
 
-    <div class="tip"><strong>Liberec znám nejlíp.</strong> Tady žiju, tady se pohybuju a tady mi záleží na tom, aby místní firmy byly vidět. A když chcete, pomůžu i s tím, aby vás doporučovaly AI chatboty, kterým se dnes ptají vaši zákazníci.</div>
+    <div class="tip"><strong>Liberec znám nejlíp.</strong> Tady žiju, tady se pohybuju a tady mi záleží na tom, aby místní firmy byly vidět. A když chcete, připravím web i tak, aby mu rozuměly AI nástroje, kterým se dnes část zákazníků ptá — bez slibů, že vás doporučí.</div>
 
     <div class="cta-box">
       <h2>Potřebujete web v Liberci?</h2>
@@ -142,21 +150,19 @@
   <div class="footer-top">
    <div>
     <a class="brand" href="/" aria-label="JakubDigital – úvod"><span class="brand-mark">J</span><span>Jakub<span>Digital</span>.</span></a>
-    <div class="footer-intro"><p>Externí digitální partner pro živnostníky, malé firmy, e-shopy a organizace. Weby, fotografie lidí i produktů, obsah, AI a praktická digitální pomoc. Liberec a celá Česká republika.</p></div>
+    <div class="footer-intro"><p>Externí digitální partner pro živnostníky, malé firmy, e-shopy a organizace. Weby, produktová fotografie a katalogy, obsah, AI a praktická digitální pomoc. Liberec a celá Česká republika.</p></div>
     <div class="footer-contact">
       <a href="tel:+420910121933"><span class="fc-ico" aria-hidden="true">☎</span>+420 910 121 933</a>
       <a href="mailto:jakub@jakubdigital.cz"><span class="fc-ico" aria-hidden="true">✉</span>jakub@jakubdigital.cz</a>
       <span><span class="fc-ico" aria-hidden="true">◎</span>Liberec, Liberecký kraj</span>
     </div>
    </div>
-   <div class="footer-col"><h3>Služby</h3><a href="/#sluzby">Weby a prezentace</a><a href="/#cenik">Ceník</a><a href="/#fotografie">Fotografie a video</a><a href="/rezervace-a-portaly">Rezervace a portály</a><a href="/obsah-a-site">Obsah a sítě</a></div>
-   <div class="footer-col"><h3>Spolupráce</h3><a href="/#pristup">Jak pracuji</a><a href="/#ukazky">Ukázky práce</a><a href="/#partnerstvi">Dlouhodobá péče</a><a href="/#faq">Časté otázky</a><a href="/o-mne">O mně</a></div>
-   <div class="footer-col"><h3>Informace</h3><a href="/clanky/">Články</a><a href="/geo">Viditelnost v AI (GEO)</a><a href="/tvorba-webu-liberec">Tvorba webu v Liberci</a><a href="/gdpr">Ochrana osobních údajů</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></div>
+   <div class="footer-col"><h3>Služby</h3><a href="/#sluzby">Weby a prezentace</a><a href="/#produkty">Produktová fotografie</a><a href="/obsah-a-site">Obsah a katalogy</a><a href="/#partnerstvi">Péče o web</a><a href="/#cenik">Ceník</a></div><div class="footer-col"><h3>Spolupráce</h3><a href="/#pristup">Jak pracuji</a><a href="/#proces">Proces</a><a href="/#ukazky">Ukázky práce</a><a href="/#faq">Časté otázky</a><a href="/o-mne">O mně</a></div><div class="footer-col"><h3>Informace</h3><a href="/clanky/">Články</a><a href="/geo">Viditelnost v AI</a><a href="/tvorba-webu-liberec">Tvorba webu v Liberci</a><a href="/rezervace-a-portaly">Individuální projekty</a><a href="/gdpr">Ochrana osobních údajů</a><a href="/llms.txt">llms.txt</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 JakubDigital · Jakub Málek · Liberec</span><span>IČO: doplníme · Neplátce DPH · Ceny jsou konečné</span><span>Váš externí digitální partner.</span></div>
  </div>
 </footer>
 
-<script src="/assets/js/site.js?v=9" defer></script>
+<script src="/assets/js/site.js?v=12" defer></script>
 </body>
 </html>

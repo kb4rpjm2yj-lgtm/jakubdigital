@@ -11,26 +11,28 @@ Osobní web Jakuba Málka (jakubdigital.cz) — externí digitální partner pro
 - `assets/css/content.css` — obsahové stránky (články, reference, služby, GDPR), scope `.page-content`.
 - `assets/fonts/*.woff2` — lokální variabilní fonty (latin + latin-ext), žádné externí Google Fonts.
 - `assets/js/site.js` — mobilní navigace, sticky CTA, zvýraznění aktuální stránky.
-- `assets/js/funnel.js` — poptávkový průvodce (3 kroky) + odesílání na `/api/contact`.
+- `assets/js/game.js` — diagnostická hra „30 sekund“ (4 otázky → výsledek → volitelná poptávka) + odesílání na `/api/contact`.
+- `assets/js/track.js` — GA4 události (hra, funnel, zobrazení služeb).
 
 ## Struktura
 
-- `index.html` — jednostránkový web (hero, služby, pro koho, produktová prezentace, přístup, ceník „od“, poptávka, ukázky, péče, postup, FAQ, kontakt)
+- `index.html` — jednostránkový web (hero, služby, pro koho, produktová prezentace, přístup, služby, ceník „od“, diagnostická hra „30 sekund“, ukázky, péče, postup, FAQ, kontakt)
 - `rezervace-a-portaly.html`, `obsah-a-site.html`, `geo.html`, `tvorba-webu-liberec.html`, `o-mne.html` — obsahové stránky
 - `reference-*.html` — reference; `clanky/` — 16 článků + rozcestník
 - `gdpr.html`, `404.html`
 - `llms.txt`, `sitemap.xml`, `robots.txt` — strojově čitelné a SEO soubory
 
-## Poptávkový formulář
+## Poptávkový formulář a diagnostická hra
 
-Formulář je součástí stránky jako modální průvodce (3 kroky + souhrn). Odesílá JSON na `/api/contact`
+Vstupem je diagnostická hra „30 sekund“ (4 otázky, časomíra 30 s na otázku, možnost hrát bez časomíry). Výsledek se zobrazí bez e-mailu; volitelná poptávka je předvyplněná odpověďmi a odesílá JSON na `/api/contact`
 (Cloudflare Pages Function, `functions/api/contact.js`), která odešle e-mail přes iCloud SMTP
 (`smtp.mail.me.com:587`, STARTTLS) na `jakub@jakubdigital.cz`.
 
 - Povinné je jméno, e-mail a souhlas se zpracováním údajů.
+- Data z hry (odpovědi, skóre, doporučená služba, ID relace) jdou v e-mailu s poptávkou; nikde se neukládají do databáze.
 - Ochrana proti spamu: honeypot pole `website` + rate limit 60 s na IP.
 - V env Cloudflare Pages musí být `SMTP_USER`, `SMTP_PASS`; volitelně `CONTACT_TO`, `CONTACT_FROM`.
-- Po odeslání se zobrazí souhrn zadání s možností kopírování a stažení.
+- Po odeslání se zobrazí jednoduché potvrzení s kontaktem; výsledek hry se do e-mailu přiloží automaticky.
 
 ## Analytika
 
@@ -50,13 +52,14 @@ Pozn.: lokální server neumí extensionless URL (`/o-mne`), produkce ano.
 
 ## Ceny (na webu jako „od“)
 
-- Web a digitální prezentace — od 18 900 Kč (3–5 stránek 26 900, 5–7 stránek 36 900)
-- Produktová fotografie — od 3 900 Kč
-- Obsah a komunikace — od 6 900 Kč/měs
-- GEO audit — od 6 900 Kč, monitoring 2 900 Kč/měs
-- Rezervace a portály — od 4 900 Kč, portál od 19 900 Kč (pilot 14 900 Kč)
+- Web a digitální prezentace — od 18 900 Kč (jednostránkový web); 3–5 stránek od 26 900 Kč; 5–7 stránek od 36 900 Kč
+- Produktová fotografie — od 3 900 Kč (podle počtu produktů a záběrů)
+- Obsah, katalogy a e-commerce podpora — od 6 900 Kč/měs (měsíční kapacita, rozsah dle domluvy)
 - Péče o web — od 1 900 Kč/měs
-- Ceny jsou konečné (neplátce DPH). Katalogy, AI automatizace a školení podle rozsahu.
+- Digitální asistence, AI/automatizace, konzultace a školení — cena podle rozsahu, potvrzená písemně
+- Rezervace, portály a rozsáhlé aplikace — individuální projekt po posouzení zadání, bez veřejné ceny
+- Ceny jsou konečné (neplátce DPH).
+
 
 ## Otevřené body
 

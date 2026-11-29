@@ -17,18 +17,22 @@
 - E-shopy, prodejci a výrobci: produktové fotografie, popisy, parametry, varianty, katalogy a opakovaná produktová agenda.
 - Organizace, spolky a obsahové projekty: publikační weby, fotografie, archivy, kalendáře, katalogy, formuláře a menší digitální nástroje.
 
-## Služby
-1. Weby a digitální prezentace: osobní a firemní weby, obsahové portály, struktura, vizuální identita, grafika, technické SEO a strukturovaná data.
-2. Produktová fotografie a katalog: produktové fotografie, detaily a varianty; fotografie provozoven a pracovního prostředí. Výběr, úpravy a export pro web, e-shop, katalog, newsletter a sociální sítě. Portréty a týmové fotografie po domluvě.
-3. Obsah a komunikace: webové texty, články, newslettery, produktové popisy, sociální sítě a redakční podpora.
-4. Produktové katalogy a e-shopy: vkládání produktů, parametry, varianty, fotografie, popisy a kontrola katalogu.
-5. AI a automatizace: AI asistenti, propojení nástrojů, automatizace procesů, formuláře a klientské portály.
-6. Mikroaplikace a digitální systémy: interní evidence, dashboardy, klientské portály a menší webové aplikace.
-7. Digitální asistence: aktualizace webu, práce s katalogem, newslettery a další opakující se digitální agenda v dohodnutém rozsahu.
-8. Školení a konzultace: praktické školení AI, digitálních nástrojů, správy webu a automatizace.
+## Služby (pět hlavních oblastí + průřezová konzultace)
+1. Weby a digitální prezentace: osobní a firemní weby, menší obsahové weby, struktura, vizuální identita, grafika, technické SEO, metadata, sitemap a strukturovaná data. Viditelnost v AI je součástí dobře postaveného webu, ne samostatný produkt — a nelze garantovat doporučení konkrétní AI.
+2. Produktová fotografie a produktová prezentace: produktové fotografie, materiály, detaily a varianty, jednoduché aranžované snímky, výběr a úpravy, příprava výstupů pro web a e-shop. Portréty a týmové fotografie jen okrajově po domluvě.
+3. Obsah, katalogy a e-commerce podpora: webové texty, produktové popisy, parametry a varianty, vkládání a aktualizace produktů, kontrola katalogu, články, newslettery a redakční obsah.
+4. AI, automatizace a digitální nástroje: praktické využití AI, AI asistenti, propojení nástrojů, jednoduché automatizace, formuláře a interní evidence, menší jednoúčelové nástroje a dashboardy, MCP tam, kde je to účelné.
+5. Digitální asistence a dlouhodobá podpora: aktualizace webu, práce s katalogem, newslettery, evidence poptávek, pravidelná publikační agenda a drobné digitální úkoly. Rozsah, kapacita a reakční doba jsou vždy předem domluvené; nejde o neomezenou osobní asistenci.
+Průřezově: konzultace a školení (web, e-shop, AI, nástroje, správa webu) — vždy s konkrétním výstupem.
+
+## Co není standardní nabídka
+Rezervace, členské a komunitní portály, rozsáhlé aplikace a informační systémy nejsou standardní balíček s pevnou cenou. Lze je přijmout jako individuální projekt: nejdřív proběhne posouzení zadání, technické náročnosti, bezpečnosti a ekonomiky, teprve pak potvrzení, zda a za jakých podmínek je lze realizovat. Posouzení není příslib realizace. Nedokončené mikro-SaaS produkty se jako nabídka neuvádějí.
 
 ## Produktová prezentace – důraz
 Těžištěm nabídky jsou weby, produktová prezentace a obsah. Produktová fotografie (výrobky, detaily, varianty), produktové popisy a parametry, katalogy a e-shop. Fotografie provozoven a lidí se dělají doplňkově, po domluvě a podle potřeby projektu — nejsou hlavní náplní. Obrazové výstupy se připravují s ohledem na konkrétní účel použití (web, e-shop, katalog, newsletter, sociální sítě). Nevydávat ilustrativní grafické ukázky na webu za skutečné klientské fotografie nebo reference.
+
+## Diagnostická hra „30 sekund“
+Na webu je interaktivní výzva: čtyři krátké otázky, ze kterých vyplyne hlavní potřeba (web, produktová fotografie, obsah/katalogy, digitální asistence, AI, péče, konzultace nebo individuální rozhovor). Výsledek se zobrazí bez e-mailu; poptávka je dobrovolná a předvyplní se z odpovědí. Hra neslouží k profilování — odpovědi se používají jen pro doporučení služby a pro vyřízení poptávky.
 
 ## Jak spolupráce probíhá
 1. Pochopení potřeby, cíle a kontextu.
@@ -50,13 +54,12 @@ Těžištěm nabídky jsou weby, produktová prezentace a obsah. Produktová fot
 - Poptávkový formulář je funkční: údaje odešle zabezpečeně přes Cloudflare Pages Function na jakub@jakubdigital.cz. Odesílají se pouze údaje, které návštěvník sám vyplní.
 
 ## Ceny (orientační, „od“)
-- Web a digitální prezentace — od 18 900 Kč (jednostránkový web; 3–5 stránek od 26 900 Kč; 5–7 stránek od 36 900 Kč)
-- Produktová fotografie — od 3 900 Kč podle rozsahu focení
-- Obsah a komunikace (texty, články, sociální sítě) — od 6 900 Kč měsíčně
-- Viditelnost v AI (GEO audit) — od 6 900 Kč; GEO monitoring 2 900 Kč měsíčně
-- Rezervace a portály — od 4 900 Kč; členský portál pro spolek od 19 900 Kč (pilot 14 900 Kč)
+- Web a digitální prezentace — od 18 900 Kč (jednostránkový web); 3–5 stránek od 26 900 Kč; 5–7 stránek od 36 900 Kč
+- Produktová fotografie — od 3 900 Kč (podle počtu produktů a záběrů)
+- Obsah, katalogy a e-commerce podpora — od 6 900 Kč měsíčně (podle rozsahu a kapacity)
 - Péče o web — od 1 900 Kč měsíčně
-- Produktové katalogy, AI automatizace a školení — cena podle rozsahu
+- Digitální asistence, AI/automatizace, konzultace a školení — cena podle rozsahu, potvrzená písemně před začátkem
+- Rezervace, portály a rozsáhlé aplikace — individuální projekt po posouzení, bez veřejné ceny
 - Ceny jsou konečné, provozovatel není plátce DPH.
 
 ## Kontakt
@@ -66,7 +69,7 @@ Těžištěm nabídky jsou weby, produktová prezentace a obsah. Produktová fot
 
 ## Jednotlivé stránky
 - Úvod: https://jakubdigital.cz/
-- Rezervace a portály: https://jakubdigital.cz/rezervace-a-portaly
+- Individuální projekty (posouzení zadání): https://jakubdigital.cz/rezervace-a-portaly
 - Obsah a sítě: https://jakubdigital.cz/obsah-a-site
 - Viditelnost v AI (GEO): https://jakubdigital.cz/geo
 - Tvorba webu v Liberci: https://jakubdigital.cz/tvorba-webu-liberec

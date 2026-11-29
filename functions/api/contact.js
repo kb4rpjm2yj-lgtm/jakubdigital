@@ -51,6 +51,30 @@ async function sendCommand(writer, read, command, expect) {
   return res;
 }
 
+
+// Diagnostická hra: stručný, bezpečně omezený souhrn do e-mailu.
+function formatDiagnostic(d) {
+  if (!d || typeof d !== 'object') return '';
+  const num = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
+  const answers = Array.isArray(d.answers)
+    ? d.answers.slice(0, 6).map((a) => `  - Otázka ${num(a.question)} (${clean(a.key, 2)}): ${clean(a.answer, 220)}`).join('\r\n')
+    : '';
+  const scores = d.scores && typeof d.scores === 'object'
+    ? Object.entries(d.scores).slice(0, 10).map(([k, v]) => `${clean(k, 24)}=${num(v)}`).join(', ')
+    : '';
+  return [
+    '',
+    '--- 30SEKUNDOVÁ VÝZVA ---',
+    `Relace: ${clean(d.sessionId, 60)}`,
+    `Test: v${clean(d.version, 10)} · dokončeno: ${d.completed ? 'ano' : 'ne'} · odpovědí: ${num(d.answered)}/4 · čas: ${num(d.durationSec)} s · ${d.noTimer ? 'bez časomíry' : 's časomírou'}`,
+    `Hlavní oblast: ${clean(d.primary, 30)}${d.secondary ? ' / ' + clean(d.secondary, 30) : ''}`,
+    `Doporučená služba: ${clean(d.recommendedService, 120)}`,
+    `Skóre: ${scores || '—'}`,
+    'Odpovědi:',
+    answers || '  (žádné)'
+  ].join('\r\n');
+}
+
 async function sendMail(env, data) {
   const user = env.SMTP_USER;
   const pass = env.SMTP_PASS;
@@ -105,12 +129,14 @@ async function sendMail(env, data) {
       `Rozpočet: ${data.budget}`,
       `Zdroj (odkud přišel): ${data.source}`,
       `Souhlas se zpracováním údajů: ${data.consent}`,
+      data.diagnosticText || '',
       '',
       '--- KONTAKT ---',
       `Jméno: ${data.name}`,
       `Firma / organizace: ${data.company}`,
       `E-mail: ${data.email}`,
       `Telefon: ${data.phone}`,
+      `Web: ${data.websiteUrl}`,
       '',
       `Odesláno: ${new Date().toLocaleString('cs-CZ', { timeZone: 'Europe/Prague' })} (Europe/Prague)`,
       'Odesláno z formuláře na jakubdigital.cz'
@@ -160,6 +186,8 @@ export async function onRequestPost(context) {
   const budget = clean(payload.budget, 80);
   const source = clean(payload.source, 80);
   const consent = clean(payload.consent, 10);
+  const websiteUrl = clean(payload.websiteUrl, 200);
+  const diagnosticText = formatDiagnostic(payload.diagnostic);
   const services = Array.isArray(payload.services)
     ? payload.services.map((v) => clean(v, 80)).filter(Boolean).slice(0, 10).join(', ')
     : clean(payload.services, 400);
@@ -182,7 +210,7 @@ export async function onRequestPost(context) {
   } catch {}
 
   try {
-    await sendMail(env, { name, email, company, phone, segment, timing, budget, source, consent, services, message });
+    await sendMail(env, { name, email, company, phone, websiteUrl, segment, timing, budget, source, consent, services, message, diagnosticText });
     return json({ ok: true });
   } catch (err) {
     console.error('contact send failed', err && err.message);
