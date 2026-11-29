@@ -3,6 +3,7 @@
 // Přihlašovací údaje jsou v Pages env: SMTP_USER, SMTP_PASS; adresy CONTACT_TO, CONTACT_FROM.
 
 import { connect } from 'cloudflare:sockets';
+import { saveLead, saveSession } from './_diag-store.js';
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -214,6 +215,16 @@ export async function onRequestPost(context) {
 
   try {
     await sendMail(env, { name, email, company, phone, websiteUrl, segment, timing, budget, source, consent, services, message, diagnosticText });
+
+    // Uložení do D1 (nikdy nesmí rozbít odeslání e-mailu.)
+    try {
+      const diagnostic = payload.diagnostic && typeof payload.diagnostic === 'object' ? payload.diagnostic : null;
+      if (diagnostic) await saveSession(env, diagnostic, source || null);
+      await saveLead(env, { name, email, company, phone, websiteUrl, message, timing, budget, source, diagnostic });
+    } catch (dbError) {
+      console.error('db store failed', dbError && dbError.message);
+    }
+
     return json({ ok: true });
   } catch (err) {
     console.error('contact send failed', err && err.message);

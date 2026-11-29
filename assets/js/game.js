@@ -617,6 +617,7 @@
       scope: state.scope || '', completed: state.completed
     });
     showScreen('result');
+    sendSession();
     if (fx) {
       fx.sounds.success();
       const rect = $('.diag-modal', modal)?.getBoundingClientRect();
@@ -841,6 +842,31 @@
     status.className = 'form-status' + (message ? ' show ' + kind : '');
   }
 
+  function buildDiagnostic() {
+    return {
+      version: TEST_VERSION,
+      sessionId: state.sessionId,
+      mode: state.mode,
+      startedAt: state.startedAt ? new Date(state.startedAt).toISOString() : null,
+      completedAt: new Date().toISOString(),
+      completed: state.completed,
+      answered: state.answers.length,
+      durationSec: state.durationSec,
+      avgLatencyMs: state.latencies.length ? Math.round(state.latencies.reduce((a, b) => a + b, 0) / state.latencies.length) : null,
+      noTimer: state.noTimer,
+      answers: state.answers.map((item) => ({ id: item.id, question: item.question, key: item.key, answer: item.answer })),
+      scores: state.scores,
+      constructs: state.constructs,
+      primary: state.primary,
+      secondary: state.secondary,
+      confidence: state.confidence,
+      route: state.route,
+      notes: state.notes || [],
+      scope: state.scope,
+      recommendedService: state.primary ? RESULTS[state.primary].service : 'Individuální rozhovor'
+    };
+  }
+
   function collectLead() {
     const value = (id) => ($('#' + id)?.value || '').trim();
     return {
@@ -855,29 +881,21 @@
       source: value('leadSource'),
       consent: $('#leadConsent')?.checked ? 'ano' : 'ne',
       website: value('leadHp'),
-      diagnostic: {
-        version: TEST_VERSION,
-        sessionId: state.sessionId,
-        mode: state.mode,
-        startedAt: state.startedAt ? new Date(state.startedAt).toISOString() : null,
-        completedAt: new Date().toISOString(),
-        completed: state.completed,
-        answered: state.answers.length,
-        durationSec: state.durationSec,
-        avgLatencyMs: state.latencies.length ? Math.round(state.latencies.reduce((a, b) => a + b, 0) / state.latencies.length) : null,
-        noTimer: state.noTimer,
-        answers: state.answers.map((item) => ({ id: item.id, question: item.question, key: item.key, answer: item.answer })),
-        scores: state.scores,
-        constructs: state.constructs,
-        primary: state.primary,
-        secondary: state.secondary,
-        confidence: state.confidence,
-        route: state.route,
-        notes: state.notes || [],
-        scope: state.scope,
-        recommendedService: state.primary ? RESULTS[state.primary].service : 'Individuální rozhovor'
-      }
+      diagnostic: buildDiagnostic()
     };
+  }
+
+  // Anonymní uložení relace (bez osobních údajů) pro statistiku.
+  function sendSession() {
+    try {
+      const campaignSource = document.referrer ? (() => { try { return new URL(document.referrer).hostname.slice(0, 80); } catch (error) { return null; } })() : null;
+      fetch('/api/diag', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ diagnostic: buildDiagnostic(), campaignSource }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (error) { /* statika nesmí rozbít hru */ }
   }
 
   async function submitLead() {

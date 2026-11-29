@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Administrace poptávek | JakubDigital</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css?v=20">
+<style>
+  .admin-wrap{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:24px 0 60px}
+  .admin-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .admin-brand{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.05em;color:var(--ink);text-decoration:none}
+  .admin-brand span{color:var(--orange)}
+  .admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .admin-card{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+  .admin-card h2{font-family:var(--display);font-size:18px;letter-spacing:-.03em;margin:0 0 14px}
+  .admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .admin-stat{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .admin-stat b{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.04em;line-height:1.1}
+  .admin-stat span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .admin-login{max-width:420px;margin:8vh auto 0}
+  .admin-login label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}
+  .admin-login input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:#fff}
+  .admin-msg{font-size:12.5px;margin-top:10px;color:#8f1d17;min-height:18px}
+  .admin-table{width:100%;border-collapse:collapse;font-size:13px}
+  .admin-table th,.admin-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .admin-table th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .admin-table tr:hover td{background:#fbfaf4}
+  .admin-table button{border:0;background:none;color:var(--orange-dark);font-weight:750;cursor:pointer;padding:2px 0;font-size:12px}
+  .admin-bars{display:grid;gap:6px}
+  .admin-bar{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-size:12px}
+  .admin-bar i{display:block;height:8px;border-radius:4px;background:var(--orange);min-width:2px}
+  .admin-detail{background:#f8f7f1;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;font-size:13px;line-height:1.55}
+  .admin-detail dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0 0 10px}
+  .admin-detail dt{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  .admin-detail ul{margin:0;padding-left:18px}
+  .admin-detail .muted{color:var(--muted);font-size:11.5px}
+  .admin-empty{color:var(--muted);font-size:13px;padding:10px 0}
+  @media (max-width:760px){.admin-grid{grid-template-columns:1fr 1fr}.admin-bar{grid-template-columns:110px 1fr 32px}.admin-table{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="admin-top">
+    <a class="admin-brand" href="/">Jakub<span>Digital</span>. / administrace</a>
+    <div class="admin-actions">
+      <a class="btn btn-outline" href="/api/admin/export" id="exportLink" hidden style="min-height:40px;font-size:12px;padding:0 14px">Export CSV</a>
+      <button class="btn btn-outline" type="button" id="refreshBtn" hidden style="min-height:40px;font-size:12px;padding:0 14px">Obnovit</button>
+      <button class="btn btn-dark" type="button" id="logoutBtn" hidden style="min-height:40px;font-size:12px;padding:0 14px">Odhlásit</button>
+    </div>
+  </div>
+
+  <section class="admin-card admin-login" id="loginCard">
+    <h2>Přihlášení</h2>
+    <form id="loginForm" novalidate>
+      <label for="adminPassword">Heslo</label>
+      <input type="password" id="adminPassword" name="password" autocomplete="current-password" required>
+      <div class="admin-msg" id="loginMsg" role="alert" aria-live="polite"></div>
+      <button class="btn btn-primary" type="submit" style="margin-top:12px;min-height:48px;width:100%">Přihlásit</button>
+    </form>
+  </section>
+
+  <div id="dashboard" hidden>
+    <div class="admin-grid" id="statCards"></div>
+    <div class="admin-card" style="margin-top:16px">
+      <h2>Doporučené oblasti <span style="font-size:11px;font-weight:600;color:var(--muted)">(posledních 90 dní)</span></h2>
+      <div class="admin-bars" id="primaryBars"></div>
+      <h2 style="margin-top:18px">Režim výsledku</h2>
+      <div class="admin-bars" id="routeBars"></div>
+    </div>
+    <div class="admin-card">
+      <h2>Poptávky</h2>
+      <div id="leadsWrap"></div>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/admin.js?v=20" defer></script>
+</body>
+</html>

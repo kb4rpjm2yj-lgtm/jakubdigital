@@ -3,6 +3,8 @@
 # Není zde výjimka pro trénovací crawlery: veřejný obsah je povolen i jim.
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 Sitemap: https://jakubdigital.cz/sitemap.xml
 
