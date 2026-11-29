@@ -80,7 +80,7 @@ async function sendMail(env, data) {
     await sendCommand(writer, stream.read, `RCPT TO:<${to}>`, '250');
     await sendCommand(writer, stream.read, 'DATA', '354');
 
-    const subject = `Poptávka z jakubdigital.cz — ${data.name}`;
+    const subject = `Poptávka z jakubdigital.cz — ${data.name}${data.company ? " (" + data.company + ")" : ""}`;
     const headers = [
       `From: ${from}`,
       `To: ${to}`,
@@ -92,12 +92,27 @@ async function sendMail(env, data) {
       'Content-Transfer-Encoding: 8bit'
     ].join('\r\n');
     const body = [
-      `Jméno: ${data.name}`,
-      `E-mail: ${data.email}`,
+      'NOVÁ POPTÁVKA Z WEBU JAKUBDIGITAL.CZ',
+      '===================================',
       '',
+      `Typ zákazníka / projektu: ${data.segment}`,
+      `Oblasti zájmu: ${data.services}`,
+      '',
+      'Co potřebuje vyřešit:',
       data.message,
       '',
-      '---',
+      `Termín: ${data.timing}`,
+      `Rozpočet: ${data.budget}`,
+      `Zdroj (odkud přišel): ${data.source}`,
+      `Souhlas se zpracováním údajů: ${data.consent}`,
+      '',
+      '--- KONTAKT ---',
+      `Jméno: ${data.name}`,
+      `Firma / organizace: ${data.company}`,
+      `E-mail: ${data.email}`,
+      `Telefon: ${data.phone}`,
+      '',
+      `Odesláno: ${new Date().toLocaleString('cs-CZ', { timeZone: 'Europe/Prague' })} (Europe/Prague)`,
       'Odesláno z formuláře na jakubdigital.cz'
     ].join('\r\n');
     const raw = (headers + '\r\n\r\n' + body)
@@ -138,12 +153,23 @@ export async function onRequestPost(context) {
 
   const name = clean(payload.name, 80);
   const email = clean(payload.email, 120);
-  const message = String(payload.message ?? '').replace(/\u0000/g, '').trim().slice(0, 5000);
+  const company = clean(payload.company, 120);
+  const phone = clean(payload.phone, 40);
+  const segment = clean(payload.segment, 120);
+  const timing = clean(payload.timing, 80);
+  const budget = clean(payload.budget, 80);
+  const source = clean(payload.source, 80);
+  const consent = clean(payload.consent, 10);
+  const services = Array.isArray(payload.services)
+    ? payload.services.map((v) => clean(v, 80)).filter(Boolean).slice(0, 10).join(', ')
+    : clean(payload.services, 400);
+  const message = String(payload.message ?? '').replace(/\u0000/g, '').trim().slice(0, 5000) || '(bez doplňujícího popisu)';
   const honey = clean(payload.website, 200);
   if (honey) return json({ ok: true });
-  if (name.length < 2 || message.length < 5 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return json({ ok: false, error: 'validation' }, 400);
   }
+  if (consent !== 'ano') return json({ ok: false, error: 'consent' }, 400);
 
   // Jednoduchý rate limit proti burstům (per IP, 60 s).
   try {
@@ -156,7 +182,7 @@ export async function onRequestPost(context) {
   } catch {}
 
   try {
-    await sendMail(env, { name, email, message });
+    await sendMail(env, { name, email, company, phone, segment, timing, budget, source, consent, services, message });
     return json({ ok: true });
   } catch (err) {
     console.error('contact send failed', err && err.message);

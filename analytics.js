@@ -58,19 +58,19 @@
   function showBar() {
     var css = [
       '#cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;',
-      'background:#101310;color:#f5eddc;font-family:\'Inter\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;',
-      'font-size:12.5px;line-height:1.45;border-top:2px solid #ff5a1f;box-shadow:0 -8px 24px rgba(0,0,0,.28);}',
+      'background:#1d2925;color:#f1f0e9;font-family:\'Hanken Grotesk\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;',
+      'font-size:13px;line-height:1.45;border-top:2px solid #ec6444;box-shadow:0 -8px 24px rgba(0,0,0,.24);}',
       '#cookie-bar .cb-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:9px 18px;}',
-      '#cookie-bar .cb-text{margin:0;flex:1 1 340px;max-width:640px;color:#cfd0c4;}',
+      '#cookie-bar .cb-text{margin:0;flex:1 1 340px;max-width:640px;color:#c9d2c9;}',
       '#cookie-bar .cb-actions{display:flex;gap:8px;flex-shrink:0;}',
-      '#cookie-bar .cb-btn{font:700 10px/1 \'Inter\',sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:9px 13px;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s;}',
-      '#cookie-bar .cb-deny{background:transparent;color:#f5eddc;border-color:rgba(233,223,201,.35);}',
-      '#cookie-bar .cb-deny:hover{border-color:rgba(233,223,201,.8);}',
-      '#cookie-bar .cb-accept{background:#ff5a1f;color:#101310;}',
-      '#cookie-bar .cb-accept:hover{background:#f5eddc;}',
-      '#cookie-bar .cb-text a{color:#ff5a1f;text-decoration:underline;}',
-      '#cookie-bar .cb-text a:hover{color:#f5eddc;}',
-      '#cookie-bar .cb-btn:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px;}',
+      '#cookie-bar .cb-btn{font:750 11px/1 \'Hanken Grotesk\',sans-serif;letter-spacing:.06em;text-transform:none;cursor:pointer;padding:10px 15px;border-radius:999px;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s;}',
+      '#cookie-bar .cb-deny{background:transparent;color:#f1f0e9;border-color:rgba(241,240,233,.35);}',
+      '#cookie-bar .cb-deny:hover{border-color:rgba(241,240,233,.85);}',
+      '#cookie-bar .cb-accept{background:#ec6444;color:#fff;}',
+      '#cookie-bar .cb-accept:hover{background:#c64c30;}',
+      '#cookie-bar .cb-text a{color:#d9ed91;text-decoration:underline;}',
+      '#cookie-bar .cb-text a:hover{color:#fff;}',
+      '#cookie-bar .cb-btn:focus-visible{outline:2px solid #d9ed91;outline-offset:2px;}',
       '@media(max-width:640px){#cookie-bar .cb-inner{padding:9px 12px;gap:8px;}#cookie-bar .cb-text{flex-basis:100%;}#cookie-bar .cb-actions{width:100%;gap:6px;}#cookie-bar .cb-btn{flex:1;padding:9px 10px;}}'
     ].join('');
 

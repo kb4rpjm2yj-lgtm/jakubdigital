@@ -19,6 +19,7 @@
 <meta property="og:image" content="https://jakubdigital.cz/img/og/tvorba-webu-liberec.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tvorba webových stránek v Liberci na míru — JakubDigital">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,30 +38,38 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f4f2eb">
+<link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/content.css">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tvorba webových stránek v Liberci na míru">
 <meta name="twitter:description" content="Weby na míru od 18 900 Kč, hotovo za 7 dní až 3 týdny. Webdesign, texty, SEO a viditelnost v AI.">
 <meta name="twitter:image" content="https://jakubdigital.cz/img/og/tvorba-webu-liberec.png">
 </head>
-<body>
-<a class="skip" href="#main">Přeskočit na obsah</a>
-
-<header>
-  <div class="header-inner">
-    <a href="/" class="logo" aria-label="Jakub Digital — úvod">Jakub<span>Digital</span>.cz</a>
-    <button class="nav-toggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="nav">☰</button>
-    <nav id="nav" aria-label="Hlavní navigace">
-      <a href="/#sluzby">Co umím</a>
-      <a href="/rezervace-a-portaly">Rezervace a portály</a>
-      <a href="/#postup">Jak pracuju</a>
-      <a href="/#reference">Projekty</a>
-      <a href="/clanky/">Články</a>
+<body class="page-content">
+<a class="skip-link" href="#main">Přeskočit na hlavní obsah</a>
+<header class="site-header" id="site-header">
+<div class="announcement"><div class="container"><span><strong>Kreativita × technologie × praktická pomoc</strong></span><span class="ann-right">Liberec a celá Česká republika</span></div></div>
+<div class="nav-wrap">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="JakubDigital – úvod"><span class="brand-mark">J</span><span>Jakub<span>Digital</span>.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Hlavní navigace">
+      <a href="/#sluzby">Služby</a>
       <a href="/#cenik">Ceník</a>
-      <a class="nav-cta" href="/#kontakt">Napsat mi ↗</a>
+      <a href="/#fotografie">Fotografie</a>
+      <a href="/rezervace-a-portaly">Rezervace a portály</a>
+      <a href="/#ukazky">Ukázky</a>
+      <a href="/clanky/">Články</a>
+      <a href="/o-mne">O mně</a>
     </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="/#poptavka">Nezávazná poptávka</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
+</div>
 </header>
 
 <article id="main">
@@ -94,16 +103,16 @@
     </ul>
 
     <h2>Ceny</h2>
-    <table>
+    <table class="table--stack">
       <tr><th>Služba</th><th>Co dostanete</th><th>Cena</th></tr>
-      <tr><td>Jednostránkový web</td><td>Návrh, texty, tvorba, nasazení</td><td class="price">od 18 900 Kč</td></tr>
-      <tr><td>Web na míru (3–5 stránek)</td><td>Návrh, texty, tvorba, nasazení, zaškolení</td><td class="price">od 26 900 Kč</td></tr>
-      <tr><td>Web pro profesionály (5–7 stránek)</td><td>Vše výše + struktura, SEO základy</td><td class="price">od 36 900 Kč</td></tr>
-            <tr><td>Focení a vizuály</td><td>Portrét, provozovna, produkt — 20–60 upravených fotek</td><td class="price">3 900–5 900 Kč</td></tr>
-      <tr><td>Obsah a sítě — Start</td><td>8 příspěvků, 1 platforma, komentáře 3× týdně, report</td><td class="price">6 900 Kč/měs</td></tr>
-      <tr><td>Obsah a sítě — Plus</td><td>12 příspěvků, 2 platformy, 4 reels, komentáře denně, report</td><td class="price">9 900 Kč/měs</td></tr>
-      <tr><td>Kompletní péče</td><td>Web care + sítě Plus + GEO monitoring</td><td class="price">12 900 Kč/měs</td></tr>
-      <tr><td>Viditelnost v AI (GEO)</td><td>Audit + úprava webu, aby mu AI chatboty lépe rozuměly</td><td class="price">od 6 900 Kč</td></tr>
+      <tr><td data-label="Služba">Jednostránkový web</td><td data-label="Co dostanete">Návrh, texty, tvorba, nasazení</td><td data-label="Cena" class="price">od 18 900 Kč</td></tr>
+      <tr><td data-label="Služba">Web na míru (3–5 stránek)</td><td data-label="Co dostanete">Návrh, texty, tvorba, nasazení, zaškolení</td><td data-label="Cena" class="price">od 26 900 Kč</td></tr>
+      <tr><td data-label="Služba">Web pro profesionály (5–7 stránek)</td><td data-label="Co dostanete">Vše výše + struktura, SEO základy</td><td data-label="Cena" class="price">od 36 900 Kč</td></tr>
+      <tr><td data-label="Služba">Focení a vizuály</td><td data-label="Co dostanete">Portrét, provozovna, produkt — 20–60 upravených fotek</td><td data-label="Cena" class="price">3 900–5 900 Kč</td></tr>
+      <tr><td data-label="Služba">Obsah a sítě — Start</td><td data-label="Co dostanete">8 příspěvků, 1 platforma, komentáře 3× týdně, report</td><td data-label="Cena" class="price">6 900 Kč/měs</td></tr>
+      <tr><td data-label="Služba">Obsah a sítě — Plus</td><td data-label="Co dostanete">12 příspěvků, 2 platformy, 4 reels, komentáře denně, report</td><td data-label="Cena" class="price">9 900 Kč/měs</td></tr>
+      <tr><td data-label="Služba">Kompletní péče</td><td data-label="Co dostanete">Web care + sítě Plus + GEO monitoring</td><td data-label="Cena" class="price">12 900 Kč/měs</td></tr>
+      <tr><td data-label="Služba">Viditelnost v AI (GEO)</td><td data-label="Co dostanete">Audit + úprava webu, aby mu AI chatboty lépe rozuměly</td><td data-label="Cena" class="price">od 6 900 Kč</td></tr>
     </table>
     <p>Ceny jsou konečné — nejsem plátce DPH, takže se k nim nic nepřičítá.</p>
     <p class="note">Specializuji se na prezentační weby, obsah, sociální sítě, fotky a GEO. E-shopy a PPC nedělám — když je potřebujete, doporučím vám specialistu. <a href="/obsah-a-site">Více o obsahu a sítích →</a></p>
@@ -121,20 +130,33 @@
     <div class="cta-box">
       <h2>Potřebujete web v Liberci?</h2>
       <p>Nezávazně si popovídáme o tom, co řešíte. Připravím konkrétní nabídku — a když si nesedneme, aspoň budete vědět, na co se ptát dál.</p>
+      <a href="/#poptavka" class="btn">Nezávazná poptávka</a>
       <a href="tel:+420910121933" class="btn">+420 910 121 933</a>
       <a href="mailto:jakub@jakubdigital.cz" class="btn">jakub@jakubdigital.cz</a>
     </div>
   </div>
 </article>
 
-<footer>
-  <div class="footer-inner">
-    <div><strong>Jakub Digital</strong><br>Weby, obsah, GEO a systémy.<br>Liberec a celá ČR.</div>
-    <div><a href="/#sluzby">Co umím</a> · <a href="/obsah-a-site">Obsah a sítě</a> · <a href="/rezervace-a-portaly">Rezervace a portály</a> · <a href="/#cenik">Ceník</a> · <a href="/clanky/">Články</a> · <a href="/gdpr">Ochrana údajů</a></div>
-    <div>© 2026 · <a href="mailto:jakub@jakubdigital.cz">jakub@jakubdigital.cz</a></div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-top">
+   <div>
+    <a class="brand" href="/" aria-label="JakubDigital – úvod"><span class="brand-mark">J</span><span>Jakub<span>Digital</span>.</span></a>
+    <div class="footer-intro"><p>Externí digitální partner pro živnostníky, malé firmy, e-shopy a organizace. Weby, fotografie lidí i produktů, obsah, AI a praktická digitální pomoc. Liberec a celá Česká republika.</p></div>
+    <div class="footer-contact">
+      <a href="tel:+420910121933"><span class="fc-ico" aria-hidden="true">☎</span>+420 910 121 933</a>
+      <a href="mailto:jakub@jakubdigital.cz"><span class="fc-ico" aria-hidden="true">✉</span>jakub@jakubdigital.cz</a>
+      <span><span class="fc-ico" aria-hidden="true">◎</span>Liberec, Liberecký kraj</span>
+    </div>
+   </div>
+   <div class="footer-col"><h3>Služby</h3><a href="/#sluzby">Weby a prezentace</a><a href="/#cenik">Ceník</a><a href="/#fotografie">Fotografie a video</a><a href="/rezervace-a-portaly">Rezervace a portály</a><a href="/obsah-a-site">Obsah a sítě</a></div>
+   <div class="footer-col"><h3>Spolupráce</h3><a href="/#pristup">Jak pracuji</a><a href="/#ukazky">Ukázky práce</a><a href="/#partnerstvi">Dlouhodobá péče</a><a href="/#faq">Časté otázky</a><a href="/o-mne">O mně</a></div>
+   <div class="footer-col"><h3>Informace</h3><a href="/clanky/">Články</a><a href="/geo">Viditelnost v AI (GEO)</a><a href="/tvorba-webu-liberec">Tvorba webu v Liberci</a><a href="/gdpr">Ochrana osobních údajů</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></div>
   </div>
+  <div class="footer-bottom"><span>© 2026 JakubDigital · Jakub Málek · Liberec</span><span>IČO: doplníme · Neplátce DPH · Ceny jsou konečné</span><span>Váš externí digitální partner.</span></div>
+ </div>
 </footer>
 
-<script src="/assets/js/content.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

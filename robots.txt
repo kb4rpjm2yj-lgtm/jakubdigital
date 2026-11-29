@@ -1,29 +1,9 @@
+# JakubDigital – veřejný prezentační web
+# Povolit indexaci i přístup všem korektním vyhledávacím a AI crawlerům.
+# Není zde výjimka pro trénovací crawlery: veřejný obsah je povolen i jim.
 User-agent: *
 Allow: /
 
-# AI crawlery — viditelnost v AI je součást naší práce, ne hrozba
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-# Plné znění pro jazykové modely: /llms.txt
 Sitemap: https://jakubdigital.cz/sitemap.xml
 
-# deploy-probe-20261129
+# Plné znění pro jazykové modely: /llms.txt

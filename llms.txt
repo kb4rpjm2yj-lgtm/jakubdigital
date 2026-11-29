@@ -1,97 +1,88 @@
-# Jakub Digital
+# JakubDigital
 
-> Malá AI-first digitální dílna z Liberce. Tvoří originální weby (od 18 900 Kč), obsah a sociální sítě, zajišťuje viditelnost v AI (GEO) a staví jednoduché rezervace a portály pro regionální profesionály — živnostníky, malé firmy, osobnosti, obce, spolky a nezávislé autoservisy. „Web, který najdou lidi i ChatGPT — od člověka, ne od agentury."
+> JakubDigital je nezávislé malé digitální studio Jakuba Málka a externí digitální partner pro živnostníky, malé firmy, e-shopy, prodejce, výrobce a organizace v České republice. Propojuje tvorbu webů, fotografii a video, obsah, produktovou prezentaci, AI, automatizaci a praktickou digitální podporu.
 
-## Fakta
-
-- Název: Jakub Digital
-- Tvůrce: Jakub Málek, Liberec, Česká republika
+## Základní identita
+- Název: JakubDigital
+- Zakladatel a osoba stojící za projektem: Jakub Málek
 - Web: https://jakubdigital.cz/
-- Telefon: +420 910 121 933
-- E-mail: jakub@jakubdigital.cz
-- Působnost: Liberecký kraj a celá ČR (práce online)
-- Neplátce DPH — všechny ceny jsou konečné
 - Jazyk: čeština
-- Založeno: 2026
-
-## Nabídka a ceny (Kč, konečné)
-
-- **GEO audit — co o vás říká AI**: 6 900 Kč (dodání do 2 dnů). Preferovaný placený vstup.
-- **Jednostránkový web na míru**: 18 900 Kč (originální design, texty, GEO základ, nasazení, zaškolení)
-- **Web + 3 měsíce péče**: 24 600 Kč (jednostránkový web + tři měsíce péče Start)
-- **Web na míru 3–5 stránek**: 26 900 Kč
-- **Web pro profesionály 5–7 stránek**: 36 900 Kč
-- **Péče o web**: 1 900 / 3 900 / 6 900 Kč měsíčně (Start / Plus / Pro)
-- **GEO monitoring**: 2 900 Kč měsíčně (měsíční report viditelnosti v AI)
-- **Obsah a sociální sítě — Start**: 6 900 Kč měsíčně (8 příspěvků, 1 platforma, komentáře 3× týdně, report)
-- **Obsah a sociální sítě — Plus**: 9 900 Kč měsíčně (12 příspěvků, 2 platformy, 4 reels, komentáře denně, report)
-- **Kompletní péče**: 12 900 Kč měsíčně (web care + sítě Plus + GEO monitoring)
-- **Focení a vizuály**: 3 900–5 900 Kč (20–60 upravených fotek s licencí)
-- **Rezervace — nastavení a integrace**: 4 900–9 900 Kč + 1 900 Kč/měs (autoservisy, wellness, služby)
-- **Portál pro autoservisy**: 19 900 Kč + 1 900 Kč/měs (pilot pro první 3 klienty 14 900 Kč + 1 900 Kč/měs)
-- **Portál pro spolky a kluby**: 19 900 Kč + 1 900 Kč/měs (pilot pro první 3 klienty 14 900 Kč + 1 900 Kč/měs)
+- Působnost: Liberec a celá Česká republika; spolupráce může probíhat také na dálku.
+- Pozice: nezávislé digitální studio / externí digitální partner.
+- Přístup: propojit kreativní prezentaci a praktickou technologii; nenabízet nástroje samoúčelně.
 
 ## Pro koho
+- Živnostníci a samostatní odborníci: profesionální web, osobní prezentace, portréty, obsah a relevantní poptávky.
+- Malé firmy a provozovny: firemní web, fotografie lidí a prostředí, obsah, průběžná správa a zjednodušení administrativy.
+- E-shopy, prodejci a výrobci: produktové fotografie, popisy, parametry, varianty, katalogy a opakovaná produktová agenda.
+- Organizace, spolky a obsahové projekty: publikační weby, fotografie, archivy, kalendáře, katalogy, formuláře a menší digitální nástroje.
 
-Živnostníci a mikrofirmy (řemeslníci, advokáti, makléři, kavárny, kliniky) v Liberecku; osobnosti, obce a spolky; nezávislé autoservisy; firmy, které chtějí být vidět v AI. Klienti přicházejí především přes doporučení.
+## Služby
+1. Weby a digitální prezentace: osobní a firemní weby, obsahové portály, struktura, vizuální identita, grafika, technické SEO a strukturovaná data.
+2. Fotografie a video: portréty podnikatelů, zaměstnanců a týmů; produktové fotografie a detaily; provozovny, pracovní prostředí a akce. Výběr, úpravy a export pro web, e-shop, katalog, newsletter a sociální sítě.
+3. Obsah a komunikace: webové texty, články, newslettery, produktové popisy, sociální sítě a redakční podpora.
+4. Produktové katalogy a e-shopy: vkládání produktů, parametry, varianty, fotografie, popisy a kontrola katalogu.
+5. AI a automatizace: AI asistenti, propojení nástrojů, automatizace procesů, formuláře a klientské portály.
+6. Mikroaplikace a digitální systémy: interní evidence, dashboardy, klientské portály a menší webové aplikace.
+7. Digitální asistence: aktualizace webu, práce s katalogem, newslettery a další opakující se digitální agenda v dohodnutém rozsahu.
+8. Školení a konzultace: praktické školení AI, digitálních nástrojů, správy webu a automatizace.
 
-## Reference (ukázky webů)
+## Fotografie – zvláštní důraz
+JakubDigital není pouze dodavatel webů a automatizací. Důležitou součástí nabídky je vlastní fotografická a obsahová práce: fotografování skutečných lidí a týmů, podnikatelských portrétů, výrobků, produktových detailů, provozoven a událostí. Fotografie se připravují s ohledem na konkrétní účel použití – prezentace firmy, e-shop, produktový katalog, web, newsletter nebo sociální sítě. Nevydávat ilustrativní grafické ukázky na webu za skutečné klientské fotografie nebo reference.
 
-- Eva Kaprálová — osobní web a digitální podpora (postaveno za 5 dní)
-- liberec.online — platforma pro hlášení problémů v okolí
-- proJablonec — web na míru
-- Kalendář alternativy — přehledová stránka
-- Vysoké Veselí — web a tisk pro obec
+## Jak spolupráce probíhá
+1. Pochopení potřeby, cíle a kontextu.
+2. Návrh přiměřeného rozsahu, technologie, ceny a postupu.
+3. Realizace a ověření výsledku.
+4. Předání a případná dlouhodobá péče.
 
-## Co firma nedělá
+## AI agenti a vyhledávání
+- Veřejný obsah je v HTML, se sémantickou strukturou, srozumitelnými nadpisy a přístupnými popisy ovládacích prvků.
+- Strukturovaná data JSON-LD popisují web, organizaci, zakladatele a nabízené služby.
+- robots.txt používá obecné `User-agent: *` a `Allow: /`. Nejsou zde zvláštní zákazy pro vyhledávací ani trénovací AI crawlery.
+- Veřejný prezentační obsah je tedy povolen i crawlerům pro trénink modelů. Toto nastavení je záměrné; lze jej později změnit podle rozhodnutí vlastníka obsahu.
+- llms.txt je doplňkový strojově čitelný přehled, nikoli záruka indexace, pořadí ani citace v odpovědích AI.
+- MCP/API není automatickou součástí prezentačního webu. U vhodných projektů lze navrhnout samostatné rozhraní pro kompatibilní agenty.
 
-E-shopy, rozsáhlé aplikace, PPC kampaně, IT sítě a správu serverů, redesigny starých webů se zachováním všeho, prodej autodílů, AI automatizace, cold outreach, práci bez zálohy a scraping AI odpovědí. Neslibuje garance pozic ve vyhledávačích ani v AI.
+## Důležité vymezení
+- Neuvádět vymyšlené reference, hodnocení ani číselné výsledky klientů.
+- Rozsah, cena a termín konkrétní spolupráce se stanovují individuálně.
+- Poptávkový formulář je funkční: údaje odešle zabezpečeně přes Cloudflare Pages Function na jakub@jakubdigital.cz. Odesílají se pouze údaje, které návštěvník sám vyplní.
+
+## Ceny (orientační, „od“)
+- Web a digitální prezentace — od 18 900 Kč (jednostránkový web; 3–5 stránek od 26 900 Kč; 5–7 stránek od 36 900 Kč)
+- Fotografie a video — od 3 900 Kč podle rozsahu focení
+- Obsah a komunikace (texty, články, sociální sítě) — od 6 900 Kč měsíčně
+- Viditelnost v AI (GEO audit) — od 6 900 Kč; GEO monitoring 2 900 Kč měsíčně
+- Rezervace a portály — od 4 900 Kč; členský portál pro spolek od 19 900 Kč (pilot 14 900 Kč)
+- Péče o web — od 1 900 Kč měsíčně
+- Produktové katalogy, AI automatizace a školení — cena podle rozsahu
+- Ceny jsou konečné, provozovatel není plátce DPH.
 
 ## Kontakt
-
-- Telefon: +420 910 121 933 (odpověď do 24 hodin v pracovní dny)
 - E-mail: jakub@jakubdigital.cz
-- Lokalita: Liberec (50,7663 N, 15,0561 E)
+- Telefon: +420 910 121 933
+- Působnost: Liberec, Liberecký kraj a celá Česká republika
 
-## Hlavní stránky
+## Jednotlivé stránky
+- Úvod: https://jakubdigital.cz/
+- Rezervace a portály: https://jakubdigital.cz/rezervace-a-portaly
+- Obsah a sítě: https://jakubdigital.cz/obsah-a-site
+- Viditelnost v AI (GEO): https://jakubdigital.cz/geo
+- Tvorba webu v Liberci: https://jakubdigital.cz/tvorba-webu-liberec
+- O mně: https://jakubdigital.cz/o-mne
+- Články: https://jakubdigital.cz/clanky/
+- Ochrana osobních údajů: https://jakubdigital.cz/gdpr
+- Reference: https://jakubdigital.cz/reference-liberec-online, https://jakubdigital.cz/reference-evakapralova, https://jakubdigital.cz/reference-projablonec, https://jakubdigital.cz/reference-kalendar-alternativy
 
-- [Domovská stránka](https://jakubdigital.cz/): přehled služeb, referencí a přístupu
-- [Tvorba webů v Liberci](https://jakubdigital.cz/tvorba-webu-liberec): tvorba webových stránek na míru pro Liberec a okolí
-- [Viditelnost v AI (GEO)](https://jakubdigital.cz/geo): úprava webu tak, aby jej ChatGPT, Gemini a další AI doporučovaly
-- [Obsah a sociální sítě](https://jakubdigital.cz/obsah-a-site): pravidelné příspěvky, komentáře a report pro firmy
-- [Rezervace a portály](https://jakubdigital.cz/rezervace-a-portaly): online rezervace pro autoservisy a wellness, členské portály pro spolky
-- [O mně](https://jakubdigital.cz/o-mne): kdo je Jakub Málek a jak pracuje
-- [Ochrana osobních údajů](https://jakubdigital.cz/gdpr): osobní údaje, cookies a práva
-- [Články](https://jakubdigital.cz/clanky/kolik-stoji-web): kolik stojí web, GEO, výběr webdesignéra a další
-
-
-## Články
-
-
-### GEO a viditelnost v AI
-
-- Co je GEO: viditelnost v AI — https://jakubdigital.cz/clanky/co-je-geo
-- GEO audit v 5 krocích: co o vás ví AI — https://jakubdigital.cz/clanky/geo-audit-v-5-krocich
-- Doporučuje vás AI? Otestujte to — https://jakubdigital.cz/clanky/jestli-vas-ai-doporucuje
-
-### Web pro konkrétní profese
-
-- Web pro advokáta: co musí umět — https://jakubdigital.cz/clanky/web-pro-advokata
-- Web pro autoservis: zákazníci vás najdou — https://jakubdigital.cz/clanky/web-pro-autoservis
-- Web pro kavárnu: přiveďte lidi — https://jakubdigital.cz/clanky/web-pro-kavarnu
-- Web pro školu: důvěra rodičů — https://jakubdigital.cz/clanky/web-pro-skolu
-- Web pro řemeslníka: zakázky bez sítí — https://jakubdigital.cz/clanky/web-pro-remeslnika
-- Web pro makléře: ať neutíkají poptávky — https://jakubdigital.cz/clanky/web-pro-realitniho-maklere
-- Web pro politika, který přežije volby — https://jakubdigital.cz/clanky/web-pro-politika
-
-### Tvorba webu bez iluzí
-
-- Kolik stojí web v roce 2026? — Jakub Digital — https://jakubdigital.cz/clanky/kolik-stoji-web
-- Jak vybrat webdesignéra: 8 otázek — https://jakubdigital.cz/clanky/jak-vybrat-webdesignera
-- Jak napsat texty na web: 5 pravidel — https://jakubdigital.cz/clanky/jak-napsat-texty-na-web
-- Proč stock fotky škodí webu — https://jakubdigital.cz/clanky/proc-stock-fotky-skodi
-
-### Lokální byznys a sítě
-
-- Web v Liberci: víc než Facebook — https://jakubdigital.cz/clanky/web-v-liberci
-- Správa sociálních sítí: na co si dát pozor — https://jakubdigital.cz/clanky/sprava-socialnich-siti
+## Sekce webu
+- Úvod: https://jakubdigital.cz/#top
+- Služby: https://jakubdigital.cz/#sluzby
+- Cílové skupiny: https://jakubdigital.cz/#pro-koho
+- Fotografie a video: https://jakubdigital.cz/#fotografie
+- Postup spolupráce: https://jakubdigital.cz/#pristup
+- Detail služeb: https://jakubdigital.cz/#sluzby-detail
+- Ukázky typů řešení: https://jakubdigital.cz/#ukazky
+- Dlouhodobá péče: https://jakubdigital.cz/#partnerstvi
+- FAQ: https://jakubdigital.cz/#faq
+- Poptávka: https://jakubdigital.cz/#poptavka
