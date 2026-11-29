@@ -1,0 +1,184 @@
+# JakubDigital — plná verze pro AI systémy
+
+> Rozšířený přehled webu jakubdigital.cz: služby, ceny, stránky, články s osnovou a časté otázky. Kanonická verze: https://jakubdigital.cz/llms.txt
+
+Aktualizováno: 2026-11-29
+
+## Stránky služeb a informací
+
+### Weby a digitální prezentace — https://jakubdigital.cz/weby-a-digitalni-prezentace
+Web na míru od 18 900 Kč: struktura, texty, design, responzivita, technické SEO a strukturovaná data. Hotovo za 3–6 týdnů, ceny konečné, Liberec a celá ČR.
+Poslední úprava: 2026-11-29
+Osnova: Pro koho je web na míru · Co web ode mě obsahuje · Jak vypadá spolupráce krok za krokem · Ceník · Co v ceně není · Bude vás web vidět v AI? · Časté otázky · Chcete to probrat?
+Otázky: Kolik stojí web na míru? | Jak dlouho tvorba webu trvá? | Co potřebujete ode mě? | Bude web vidět v AI a ve vyhledávačích? | Můžu web spravovat sám?
+
+### Produktová fotografie — https://jakubdigital.cz/produktova-fotografie
+Produktové fotografie od 3 900 Kč: výrobky, materiály, detaily a varianty pro e-shop, katalog i web, včetně výběru a úprav. Liberec a celá ČR.
+Poslední úprava: 2026-11-29
+Osnova: Pro koho je produktová fotografie · Co focení obsahuje · Jak focení probíhá · Ceník · Co v ceně není · Fotky nestačí samy · Časté otázky · Chcete to probrat?
+Otázky: Kolik stojí produktová fotografie? | Kolik produktů se stihne za den? | Kde focení probíhá? | Dostanu i popisy produktů? | Jak fotky předáte?
+
+### Obsah, katalogy a e-commerce — https://jakubdigital.cz/obsah-a-site
+Texty, produktové popisy, parametry, vkládání produktů, kontrola katalogu, newslettery a články. Obsah a katalogy od 6 900 Kč měsíčně s jasnou měsíční kapacitou.
+Poslední úprava: 2026-11-29
+Osnova: Pro koho to je · Co obsahuje · Ceník · Co znamená měsíční kapacita · Jak to probíhá · Co v ceně není · Časté otázky · Chcete mít obsah a katalog v pořádku?
+Otázky: Musím mít e-shop? | Jak se počítá měsíční kapacita? | Můžu obsah schvalovat? | Děláte i sociální sítě a viditelnost v AI? | Služby
+
+### AI a automatizace — https://jakubdigital.cz/ai-automatizace
+Praktické využití AI a automatizace pro malé firmy: propojení nástrojů, jednoduché automatizace, formuláře, evidence a nástroje. Cena podle posouzení zadání.
+Poslední úprava: 2026-11-29
+Osnova: Pro koho · Kde se automatizace vyplatí · Co nedělám · Jak to probíhá · Cena · Časté otázky · Chcete to probrat?
+Otázky: Co AI a automatizace umí pro malou firmu? | Kolik to stojí? | Nahradí AI moje zaměstnance? | Musím mít technické znalosti? | Kde jsou data a je to bezpečné?
+
+### Péče o web — https://jakubdigital.cz/pece-o-web
+Péče o web od 1 900 Kč měsíčně: dohled, zálohy, aktualizace, drobné úpravy a kontrola formulářů v domluveném rozsahu a reakční době.
+Poslední úprava: 2026-11-29
+Osnova: Pro koho · Co péče obsahuje · Co péče není · Jak to funguje · Cena · Časté otázky · Chcete to probrat?
+Otázky: Kolik stojí péče o web? | Co péče obsahuje? | Co když potřebuju větší změnu? | Musím mít web ode vás? | Jak rychle reagujete?
+
+### Viditelnost v AI (GEO) — https://jakubdigital.cz/geo
+Viditelnost v AI není samostatný produkt s cenou. Je součástí dobře postaveného webu — struktura, texty, metadata, JSON-LD, sitemap a dostupnost pro crawlery.
+Poslední úprava: 2026-11-29
+Osnova: Co je GEO · Co z webu AI vidí (a co ne) · Co pro viditelnost v AI dělám v rámci webu · Kde je to součástí · Pro koho · Jak si to ověřit · Časté otázky · Co z vašeho webu AI vidí?
+Otázky: Účtujete viditelnost v AI jako samostatnou položku? | Děláte audit viditelnosti v AI nebo monitoring jako samostatnou službu? | Zaručíte, že mě AI doporučí? | Mám web od jiného dodavatele. Jde to doplnit? | Služby
+
+### Tvorba webu v Liberci — https://jakubdigital.cz/tvorba-webu-liberec
+Tvorba webových stránek v Liberci a okolí. Weby na míru od 18 900 Kč, hotovo za 7 dní až 3 týdny. Webdesign, texty, technické SEO a strukturovaná data. Osobní přístup.
+Poslední úprava: 2026-11-29
+Osnova: Pro koho weby dělám · Co dostanete · Ceny · Co je v ceně a co je příplatek · Jak to probíhá · Potřebujete web v Liberci?
+Otázky: Služby | Spolupráce | Informace
+
+### Individuální projekty — https://jakubdigital.cz/rezervace-a-portaly
+Rezervace, členské portály a rozsáhlejší aplikace nejsou standardní balíček. Nejdřív posoudím zadání, náročnost a ekonomiku. Bez cen a bez slibu realizace.
+Poslední úprava: 2026-11-29
+Osnova: Není to standardní balíček · Co lze posoudit · Jak to proběhne · Časté otázky · Chcete, abych se na zadání podíval?
+Otázky: Proč tu není cena? | Znamená posouzení, že projekt uděláte? | Musím měnit svůj rezervační systém? | Služby | Spolupráce
+
+### O mně — https://jakubdigital.cz/o-mne
+Jsem Jakub Málek z Liberce. Dělám weby a produktovou prezentaci, obsah a katalogy, AI automatizaci a praktickou digitální podporu pro firmy a profesionály. Jeden kontakt, malá dílna.
+Poslední úprava: 2026-11-29
+Osnova: Co dělám · Jak pracuju · Reference · Kde mě najdete · Potřebujete web, produktové fotky, obsah nebo digitální podporu?
+Otázky: Služby | Spolupráce | Informace
+
+## Články
+
+### Co je GEO: viditelnost v AI — https://jakubdigital.cz/clanky/co-je-geo
+GEO = Generative Engine Optimization. Jak AI chatboty (ChatGPT, Gemini) vybírají firmy, co musí web umět, aby vás AI správně pochopila, a jak se to liší od SEO.
+Poslední úprava: 2026-11-29
+Osnova: Co je GEO · Jak AI vybírá, koho doporučí · Co AI nesnáší · SEO vs GEO: v čem je rozdíl · Co konkrétně upravíme na vašem webu · Kolik to stojí · Časté otázky · Chcete vědět, co z vašeho webu AI vidí?
+Otázky: Co je GEO? | Jaký je rozdíl mezi SEO a GEO? | Dá se doporučení v AI garantovat? | Služby
+
+### GEO audit v 5 krocích: co o vás ví AI — https://jakubdigital.cz/clanky/geo-audit-v-5-krocich
+Praktický GEO audit: zjistěte za 15 minut, co z vašeho webu vidí ChatGPT a Google. 5 kroků: HTML obsah, metadata, schema.org, robots.txt, sitemap.
+Poslední úprava: 2026-11-29
+Osnova: Krok 1: Vidí AI váš obsah, nebo jen prázdnou stránku? · Krok 2: Máte metadata? · Krok 3: Máte strukturovaná data (schema.org)? · Krok 4: Máte robots.txt a sitemap? · Krok 5: Odpovídá váš web na otázky zákazníků? · Výsledek: jak jste dopadli? · Časté otázky · Chcete, abych se na váš web podíval?
+Otázky: Co je GEO audit? | Kolik GEO audit stojí? | Zvládnu audit sám? | Služby
+
+### GEO pro malé firmy: jak být v AI odpovědích — https://jakubdigital.cz/clanky/geo-pro-male-firmy
+GEO pro malé firmy a živnostníky: lokální stránka, Google Business Profile, konzistentní údaje, recenze, obsah o okolí a měření. Co má smysl a co je ztráta času.
+Poslední úprava: 2026-11-29
+Osnova: Proč se to malých firem týká víc než velkých · 1. Jedno místo, jedna věta · 2. Lokální stránka, která není šablona · 3. Google Business Profile je základ · 4. Recenze a konkrétní důkazy · 5. Odpovězte na otázky, které se lidé ptají · 6. Měřte, jestli to funguje · Co je ztráta času
+Otázky: Jak se zviditelnit v AI jako malá firma? | Kolik to stojí? | Stačí Google Business Profile a sociální sítě? | Jak dlouho to trvá?
+
+### Jak napsat texty na web: 5 pravidel — https://jakubdigital.cz/clanky/jak-napsat-texty-na-web
+Praktický návod: jak psát texty na web, které lidi přečtou a zareagují. 5 pravidel, příklady před/po a tipy, jak se vyhnout korporátní mlze.
+Poslední úprava: 2026-11-29
+Osnova: Pravidlo 1: Pište, jako byste to říkali kamarádovi do řeči · Pravidlo 2: Řekněte, co z toho zákazník má — ne co děláte · Pravidlo 3: Jedna myšlenka = jeden odstavec · Pravidlo 4: Pište úplné věty, začněte slovesem · Pravidlo 5: Na konci řekněte, co má člověk udělat · A jestli se vám to nechce... · Časté otázky · Texty na web vás nebaví?
+Otázky: Jak dlouhý má být text na web? | Mám psát texty sám, nebo je nechat napsat? | Pomáhá dobrý text viditelnosti v AI? | Služby
+
+### Jak se dostat do odpovědí AI: 6 kroků pro web — https://jakubdigital.cz/clanky/jak-se-dostat-do-ai-odpovedi
+Praktický návod, jak se dostat do odpovědí ChatGPT, Gemini a Perplexity: entity a konzistence, čitelný obsah, strukturovaná data, FAQ, citace a měření.
+Poslední úprava: 2026-11-29
+Osnova: Jak AI vybírá, koho doporučí · 1. Slaďte, co o vás web tvrdí · 2. Ujistěte se, že obsah je v HTML · 3. Doplňte strukturovaná data · 4. Odpovídejte na otázky, které lidé AI kladou · 5. Dodejte důkazy, ne superlativy · 6. Zpřístupněte web robotům a měřte to · Kolik to zabere a co s tím
+Otázky: Jak se dostat do odpovědí AI? | Jak dlouho trvá, než se v AI objevím? | Může mi někdo zaručit doporučení v ChatGPT? | Stačí na to llms.txt?
+
+### Jak vybrat webdesignéra: 8 otázek — https://jakubdigital.cz/clanky/jak-vybrat-webdesignera
+Praktický kontrolní seznam: na co se zeptat webdesignéra, jak poznat kvalitu a proč levný web stojí víc. 8 otázek, které ušetří peníze i nervy.
+Poslední úprava: 2026-11-29
+Osnova: 1. Ukážete mi weby, které jste dělali — a můžu zavolat klientovi? · 2. Je v ceně i návrh a texty, nebo dostanu jen šablonu s logem? · 3. Bude web optimalizovaný pro mobily? · 4. Co uděláte pro to, aby mě lidi našli? · 5. Co se stane po spuštění — kdo web opraví, když spadne? · 6. Za jak dlouho to bude? · 7. Komu děláte weby nejčastěji? · 8. Jak budeme komunikovat?
+Otázky: Podle čeho vybrat webdesignéra? | Kolik má webdesignér stát? | Mám chtít reference? | Služby
+
+### Doporučuje vás AI? Otestujte to — https://jakubdigital.cz/clanky/jestli-vas-ai-doporucuje
+Zjistěte, co o vás říkají ChatGPT, Gemini a Perplexity. 5 promptů, kterými ověříte svou AI viditelnost za 10 minut — návod krok za krokem.
+Poslední úprava: 2026-11-29
+Osnova: 5 promptů, které ověří vaši AI viditelnost · Jak vyhodnotit výsledky · Proč to funguje: jak AI tvoří odpovědi · Kdy test opakovat · Co dál, když nejste vidět · Časté otázky · Vyšel váš test špatně?
+Otázky: Prompt 1: Obecné doporučení | Prompt 2: Obecné + AI | Prompt 3: Lokální + specifické | Prompt 4: Ověření konkrétní firmy
+
+### Kolik stojí web v roce 2026? — Jakub Digital — https://jakubdigital.cz/clanky/kolik-stoji-web
+Reálné ceny webových stránek v Česku 2026. Co cenu ovlivňuje, proč levný web stojí víc a na co si dát pozor. Praktický průvodce bez agenturní mlhy.
+Poslední úprava: 2026-11-29
+Osnova: Co ovlivňuje cenu webu · Reálné ceny v Česku 2026 · Proč „levný web za 3 000 Kč" stojí nejvíc · Na co se zeptat, než objednáte · Kolik byste měli investovat · Časté otázky · Nechcete platit dvakrát?
+Otázky: Kolik stojí web v roce 2026? | Co je v ceně webu? | Proč jsou ceny „od"? | Služby
+
+### Proč stock fotky škodí webu — https://jakubdigital.cz/clanky/proc-stock-fotky-skodi
+Stock fotky pozná každý — zákazníci i AI. Proč univerzální obrázky škodí důvěryhodnosti webu a jak je nahradit vlastními.
+Poslední úprava: 2026-11-29
+Osnova: Proč stock fotky pozná každý · AI stock fotky pozná taky · Co místo stock fotek · Co to udělá s vaším webem · Kolik to stojí · Časté otázky · Chcete web, který vypadá jako vy?
+Otázky: Proč nepoužívat stock fotky? | Kolik fotek potřebuju? | Kolik stojí vlastní fotky? | Služby
+
+### Správa sociálních sítí, která dává smysl — https://jakubdigital.cz/clanky/sprava-socialnich-siti
+Správa sociálních sítí pro firmy: obsahový plán, příspěvky, komentáře a reporting. Od 6 900 Kč měsíčně. Jeden kontakt, malá dílna.
+Poslední úprava: 2026-11-29
+Osnova: Co se děje, když sítě necháte být · Co znamená dělat sítě pořádně · Jak to dělám · Kolik to stojí · Časté otázky · Chcete, aby vaše sítě žily?
+Otázky: Kolik stojí správa sociálních sítí? | Která platforma je pro malou firmu nejlepší? | Má smysl platit správu sítí bez reklamy? | Služby
+
+### Strukturovaná data pro AI: JSON-LD pro malý web — https://jakubdigital.cz/clanky/strukturovana-data-pro-ai
+Která strukturovaná data má mít malý web, jak vypadá JSON-LD pro organizaci, služby, ceny, FAQ a články a jaké chyby se opakují nejčastěji.
+Poslední úprava: 2026-11-29
+Osnova: Co jsou strukturovaná data a proč je řešit · Které typy skutečně potřebujete · Minimální příklad pro organizaci · Služby a ceny · FAQ: největší přínos pro AI odpovědi · Časté chyby, které data znehodnotí · Jak data zkontrolovat · Co to přinese
+Otázky: Co jsou strukturovaná data? | Která strukturovaná data potřebuje malý web? | Musí být v datech ceny? | Jak zkontrolovat, že data fungují?
+
+### Web pro advokáta: co musí umět — https://jakubdigital.cz/clanky/web-pro-advokata
+Web pro advokátní kancelář: povinné údaje dle ČAK, co na webu být musí, co nesmí (srovnávací reklama, slibování výsledku) a jak přináší klienty.
+Poslední úprava: 2026-11-29
+Osnova: Co musí web advokáta obsahovat · Co na webu advokáta NESMÍ být · Co dělá web advokáta dobrým · Jak vypadá web, který přináší klienty · Kolik to stojí · Časté otázky · Potřebujete web, který respektuje pravidla ČAK?
+Otázky: Co musí mít web advokáta? | Jaké fotky na web advokáta? | Kolik stojí web pro advokáta? | Služby
+
+### Web pro autoservis: zákazníci vás najdou — https://jakubdigital.cz/clanky/web-pro-autoservis
+Web pro autoservis: objednávky online, důvěra zákazníků, viditelnost v Googlu i AI. Praktické rady přímo z prostředí autoservisu.
+Poslední úprava: 2026-11-29
+Osnova: Proč autoservis potřebuje víc než „doporučení od známých" · Co by web servisu měl umět · Sociální sítě pro servis · Kolik to stojí · Časté otázky · Dílna vám jede, ale online vás nikdo nezná?
+Otázky: Co musí mít web autoservisu? | Má smysl ceník na webu? | Kolik stojí web pro autoservis? | Služby
+
+### Web pro kavárnu: přiveďte lidi — https://jakubdigital.cz/clanky/web-pro-kavarnu
+Web pro kavárnu, restauraci, bistro: online menu, rezervace, Google Mapy, fotky. Co musí umět, kolik stojí a proč Instagram nestačí.
+Poslední úprava: 2026-11-29
+Osnova: Co musí gastro web umět · Konkrétní příklad: co musí kavárna v Liberci mít · Co na webu rozhoduje · Co dělám navíc pro gastro · Proč Instagram nestačí · Kolik to stojí · Časté otázky · Vaše kavárna je skvělá, ale web chybí?
+Otázky: Co musí mít web kavárny? | Stačí kavárně Instagram? | Kolik stojí web pro kavárnu? | Služby
+
+### Web pro politika, který přežije volby — https://jakubdigital.cz/clanky/web-pro-politika
+Web pro politiky a veřejné osobnosti: osobní značka nezávislá na straně, kontrola komunikace a rychlost dodání. Case study: web za 5 dní.
+Poslední úprava: 2026-11-29
+Osnova: Proč politik web potřebuje · Příklad z praxe: web za 5 dní · Co by web kandidáta měl umět · Co dělám navíc · Kolik to stojí · Časté otázky · Kandidujete? Nechte web na mně.
+Otázky: Co musí mít web politika? | Jak často web aktualizovat? | Kolik stojí web pro politika? | Služby
+
+### Web pro makléře: ať neutíkají poptávky — https://jakubdigital.cz/clanky/web-pro-realitniho-maklere
+Web pro realitního makléře: proč je prezentace nemovitostí online klíčová, co musí web umět a jak proměnit návštěvníky v poptávky a provize.
+Poslední úprava: 2026-11-29
+Osnova: Kde makléři ztrácejí klienty · Co umí web, který makléři vydělává · Co s tím udělat · Kolik to stojí · Časté otázky · Poptávky vám utíkají?
+Otázky: Co musí mít web realitního makléře? | Jak řešit aktualizaci nabídky? | Kolik stojí web pro makléře? | Služby
+
+### Web pro řemeslníka: zakázky bez sítí — https://jakubdigital.cz/clanky/web-pro-remeslnika
+Web pro instalatéra, elektrikáře, stavební firmu a další řemeslníky. Rady z praxe: lokální SEO, ukázky práce, objednávky, recenze. Kolik stojí a jak funguje.
+Poslední úprava: 2026-11-29
+Osnova: Proč doporučení přestávají stačit · Co by web řemeslníka měl umět · Jak web řemeslníkovi vydělává · Na co se zaměřit jako první · Kolik to stojí · Časté otázky · Zakázky vám jdou, ale mohlo by jich být víc?
+Otázky: Co musí mít web řemeslníka? | Stačí řemeslníkovi Facebook? | Kolik stojí web pro řemeslníka? | Služby
+
+### Web pro školu: důvěra rodičů — https://jakubdigital.cz/clanky/web-pro-skolu
+Web pro ZŠ, MŠ a školky: co musí umět, jak komunikovat s rodiči, povinné informace, GDPR. Praktický průvodce pro ředitele a zřizovatele.
+Poslední úprava: 2026-11-29
+Osnova: Co musí web školy umět · Co rodiče na webu školy hledají · Časté chyby školních webů · Jak to udělat dobře · Kolik to stojí · Časté otázky · Školní web potřebuje oživit?
+Otázky: Co musí mít web školy? | Kdo má web školy spravovat? | Kolik stojí web pro školu? | Služby
+
+### Web v Liberci: víc než Facebook — https://jakubdigital.cz/clanky/web-v-liberci
+Web pro firmu v Liberci a okolí: proč Facebook nestačí, jak vás najdou místní zákazníci (i přes AI) a co umí dobrý lokální web.
+Poslední úprava: 2026-11-29
+Osnova: Proč Facebook nestačí · Jak dnes lidé hledají místní firmy · Co umí dobrý lokální web · Kolik to stojí · Časté otázky · Jste z Liberce a okolí?
+Otázky: Jak se zviditelnit v Liberci? | Má cenu mít web v Liberci, když prodávám po celé ČR? | Kolik stojí web pro libereckou firmu? | Služby
+
+## Odkazy
+
+- llms.txt: https://jakubdigital.cz/llms.txt
+- sitemap: https://jakubdigital.cz/sitemap.xml
+- robots: https://jakubdigital.cz/robots.txt
+- kontakt: jakub@jakubdigital.cz, +420 910 121 933

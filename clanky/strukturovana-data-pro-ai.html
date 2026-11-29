@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<!-- Google Analytics 4 (Consent Mode v2) — logika v /analytics.js -->
+<script src="/analytics.js?v=30"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9LH3NKXZY"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strukturovaná data pro AI: JSON-LD pro malý web | Jakub Digital</title>
+<meta name="description" content="Která strukturovaná data má mít malý web, jak vypadá JSON-LD pro organizaci, služby, ceny, FAQ a články a jaké chyby se opakují nejčastěji.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://jakubdigital.cz/clanky/strukturovana-data-pro-ai">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Jakub Digital">
+<meta property="og:title" content="Strukturovaná data pro AI: JSON-LD pro malý web">
+<meta property="og:description" content="Která strukturovaná data má mít malý web, jak vypadá JSON-LD pro organizaci, služby, ceny, FAQ a články a jaké chyby se opakují nejčastěji.">
+<meta property="og:url" content="https://jakubdigital.cz/clanky/strukturovana-data-pro-ai">
+<meta property="og:image" content="https://jakubdigital.cz/img/og/clanky-co-je-geo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f4f2eb">
+<link rel="stylesheet" href="/assets/css/site.css?v=30">
+<link rel="stylesheet" href="/assets/css/content.css?v=30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strukturovaná data pro AI: JSON-LD pro malý web">
+<meta name="twitter:description" content="Která strukturovaná data má mít malý web, jak vypadá JSON-LD pro organizaci, služby, ceny, FAQ a články a jaké chyby se opakují nejčastěji.">
+<meta name="twitter:image" content="https://jakubdigital.cz/img/og/clanky-co-je-geo.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "image": "https://jakubdigital.cz/img/og/clanky-co-je-geo.png",
+ "headline": "Strukturovaná data pro AI: JSON-LD pro malý web",
+ "description": "Která strukturovaná data má mít malý web, jak vypadá JSON-LD pro organizaci, služby, ceny, FAQ a články a jaké chyby se opakují nejčastěji.",
+ "author": {
+  "@type": "Person",
+  "name": "Jakub Málek",
+  "url": "https://jakubdigital.cz/o-mne"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Jakub Digital",
+  "url": "https://jakubdigital.cz/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://jakubdigital.cz/favicon.svg"
+  }
+ },
+ "datePublished": "2026-11-29",
+ "dateModified": "2026-11-29",
+ "mainEntityOfPage": "https://jakubdigital.cz/clanky/strukturovana-data-pro-ai",
+ "inLanguage": "cs",
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Jakub Digital",
+  "url": "https://jakubdigital.cz/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Jakub Digital",
+   "item": "https://jakubdigital.cz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Články",
+   "item": "https://jakubdigital.cz/clanky/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Strukturovaná data pro AI: JSON-LD pro malý web",
+   "item": "https://jakubdigital.cz/clanky/strukturovana-data-pro-ai"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Co jsou strukturovaná data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Strojově čitelný popis obsahu ve formátu JSON-LD. Říká vyhledávačům a AI, kdo jste, co nabízíte, za kolik a na co se lidé ptají."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Která strukturovaná data potřebuje malý web?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Organization nebo LocalBusiness, WebSite, Service, FAQPage a BreadcrumbList. U článků BlogPosting. Víc typů obvykle nepřináší užitek."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Musí být v datech ceny?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jen když jsou vidět na stránce. U individuálních zakázek cenu neuvádějte — popište, co ji určuje."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zkontrolovat, že data fungují?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Google Rich Results Test a Schema.org validator. Zkontrolujte i to, že JSON je ve zdrojovém HTML a odpovídá viditelnému obsahu."
+   }
+  }
+ ]
+}
+</script>
+</head>
+</head>
+<body class="page-content">
+<a class="skip-link" href="#main">Přeskočit na hlavní obsah</a>
+<header class="site-header" id="site-header">
+<div class="announcement"><div class="container"><span><strong>Kreativita × technologie × praktická pomoc</strong></span><span class="ann-right">Liberec a celá Česká republika</span></div></div>
+<div class="nav-wrap">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="JakubDigital – úvod"><span class="brand-mark"><img src="/img/logo-jd.svg" alt="" width="32" height="32" decoding="async"></span><span>Jakub<span>Digital</span>.</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Hlavní navigace"><a href="/#sluzby">Služby</a>
+      <a href="/#produkty">Produkty</a>
+      <a href="/#proces">Proces</a>
+      <a href="/#cenik">Ceník</a>
+      <a href="/#ukazky">Ukázky</a>
+      <a href="/clanky/">Články</a>
+      <a href="/o-mne">O mně</a></nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="/#poptavka" data-track="cta_diag_header">Dejte mi 30 sekund</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</div>
+</header>
+
+<article id="main">
+  <div class="wrap">
+    <a href="/" class="back">← Zpět na hlavní stránku</a>
+    <div class="kicker">Viditelnost pro AI</div>
+    <h1>Strukturovaná data pro AI: JSON-LD pro malý web</h1>
+    <div class="meta">29. listopadu 2026 · Jakub Málek · 7 min čtení</div>
+
+    <div class="quick-answer"><strong>Rychlá odpověď</strong>Pro malý web stačí <strong>pět typů strukturovaných dat</strong>: Organization (nebo LocalBusiness), WebSite, Service, FAQPage a BreadcrumbList. U článků BlogPosting. Dohromady řeknou AI a vyhledávačům, kdo jste, co nabízíte, za kolik, kde působíte a na co se lidé ptají — bez hádání z textu.</div>
+
+    <h2>Co jsou strukturovaná data a proč je řešit</h2>
+
+    <p>Strukturovaná data jsou popis obsahu ve formátu, kterému rozumí stroj. Nejčastěji se používají jako JSON-LD ve značce <code>script</code> v hlavičce stránky. Vyhledávače je používají pro rozšířené výsledky, AI systémy pro pochopení entity a souvislostí.</p>
+
+    <p>Pro malou firmu to není „SEO magie". Je to způsob, jak webu říct: tady je název, tady služby, tady ceny, tady oblast působení, tady odpovědi na otázky. Když to web neříká, systémy si domýšlejí — nebo vás vynechají.</p>
+
+    <h2>Které typy skutečně potřebujete</h2>
+
+    <ul><li><strong>Organization</strong> nebo <strong>LocalBusiness</strong> — název, URL, logo, kontakt, adresa, oblast působení, IČO (až bude).</li><li><strong>WebSite</strong> — název webu, jazyk, vydavatel. Propojuje stránky.</li><li><strong>Service</strong> — každá hlavní služba zvlášť, s popisem a nabídkou.</li><li><strong>Offer</strong> — cena nebo rozpětí, měna, co je v ceně.</li><li><strong>FAQPage</strong> — otázky a odpovědi, které jsou na stránce vidět.</li><li><strong>BreadcrumbList</strong> — hierarchie stránek.</li><li><strong>BlogPosting</strong> — u článků: titulek, autor, datum, popis.</li></ul>
+
+    <h2>Minimální příklad pro organizaci</h2>
+
+    <p>Takhle vypadá základ, který patří na homepage. Klíčové je, že údaje odpovídají tomu, co je na stránce vidět — ne že jsou „optimalizované".</p>
+
+    <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "JakubDigital",
+  "url": "https://jakubdigital.cz/",
+  "email": "jakub@jakubdigital.cz",
+  "telephone": "+420910121933",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Liberec",
+    "addressCountry": "CZ"
+  },
+  "areaServed": { "@type": "Country", "name": "Česká republika" },
+  "founder": { "@type": "Person", "name": "Jakub Málek" }
+}</code></pre>
+
+    <h2>Služby a ceny</h2>
+
+    <p>Ceny patří do strukturovaných dat jen tehdy, když jsou na stránce opravdu vidět. U „od" cen použijte <code>Offer</code> s <code>price</code> a <code>priceCurrency</code>; u individuálních zakázek cenu neuvádějte vůbec — lepší je popsat, co cenu určuje.</p>
+
+    <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Weby a digitální prezentace",
+  "serviceType": "Tvorba webových stránek na míru",
+  "provider": { "@type": "Organization", "name": "JakubDigital" },
+  "areaServed": { "@type": "Country", "name": "Česká republika" },
+  "offers": {
+    "@type": "Offer",
+    "price": "18900",
+    "priceCurrency": "CZK"
+  }
+}</code></pre>
+
+    <h2>FAQ: největší přínos pro AI odpovědi</h2>
+
+    <p>FAQPage je pro viditelnost v AI nejužitečnější typ — přímo říká, na co se lidé ptají a jaká je odpověď. Musí ale platit: otázky a odpovědi jsou na stránce viděné a text v datech odpovídá textu na stránce. Když se rozcházejí, je to chyba.</p>
+
+    <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Kolik stojí web?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Jednostránkový web od 18 900 Kč, 3–5 stránek 26 900 Kč."
+    }
+  }]
+}</code></pre>
+
+    <h2>Časté chyby, které data znehodnotí</h2>
+
+    <ul><li><strong>Nevalidní JSON</strong> — chybějící čárka nebo uvozovka znamená, že systém数据 ignoruje. Vždy zkontrolujte validátorem.</li><li><strong>Data bez obsahu</strong> — označíte cenu, která na stránce není. To je porušení pravidel a riziko ruční akce.</li><li><strong>Duplicity</strong> — dva bloky Organization se stejným údajem na jedné stránce.</li><li><strong>Zastaralé údaje</strong> — změna ceny na stránce a ne v datech. Držte je spolu.</li><li><strong>Všechno najednou</strong> — deset typů na jedné stránce, z toho polovina nesouvisí. Méně je víc.</li><li><strong>Skrytý text</strong> — data popisující obsah, který na stránce není vidět.</li></ul>
+
+    <h2>Jak data zkontrolovat</h2>
+
+    <ol><li><</li><li>l</li><li>i</li><li>></li><li>V</li><li>l</li><li>o</li><li>ž</li><li>t</li><li>e</li><li> </li><li>U</li><li>R</li><li>L</li><li> </li><li>d</li><li>o</li><li> </li><li>G</li><li>o</li><li>o</li><li>g</li><li>l</li><li>e</li><li> </li><li>R</li><li>i</li><li>c</li><li>h</li><li> </li><li>R</li><li>e</li><li>s</li><li>u</li><li>l</li><li>t</li><li>s</li><li> </li><li>T</li><li>e</li><li>s</li><li>t</li><li> </li><li>—</li><li> </li><li>u</li><li>k</li><li>á</li><li>ž</li><li>e</li><li>,</li><li> </li><li>c</li><li>o</li><li> </li><li>v</li><li>y</li><li>h</li><li>l</li><li>e</li><li>d</li><li>á</li><li>v</li><li>a</li><li>č</li><li> </li><li>p</li><li>ř</li><li>e</li><li>č</li><li>t</li><li>e</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>P</li><li>o</li><li>u</li><li>ž</li><li>i</li><li>j</li><li>t</li><li>e</li><li> </li><li>S</li><li>c</li><li>h</li><li>e</li><li>m</li><li>a</li><li>.</li><li>o</li><li>r</li><li>g</li><li> </li><li>v</li><li>a</li><li>l</li><li>i</li><li>d</li><li>a</li><li>t</li><li>o</li><li>r</li><li> </li><li>p</li><li>r</li><li>o</li><li> </li><li>k</li><li>o</li><li>n</li><li>t</li><li>r</li><li>o</li><li>l</li><li>u</li><li> </li><li>t</li><li>y</li><li>p</li><li>ů</li><li> </li><li>a</li><li> </li><li>p</li><li>o</li><li>v</li><li>i</li><li>n</li><li>n</li><li>ý</li><li>c</li><li>h</li><li> </li><li>p</li><li>o</li><li>l</li><li>í</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>Z</li><li>k</li><li>o</li><li>n</li><li>t</li><li>r</li><li>o</li><li>l</li><li>u</li><li>j</li><li>t</li><li>e</li><li>,</li><li> </li><li>ž</li><li>e</li><li> </li><li>s</li><li>e</li><li> </li><li>J</li><li>S</li><li>O</li><li>N</li><li> </li><li>n</li><li>a</li><li> </li><li>s</li><li>t</li><li>r</li><li>á</li><li>n</li><li>c</li><li>e</li><li> </li><li>n</li><li>a</li><li>č</li><li>í</li><li>t</li><li>á</li><li> </li><li>(</li><li>z</li><li>d</li><li>r</li><li>o</li><li>j</li><li> </li><li>s</li><li>t</li><li>r</li><li>á</li><li>n</li><li>k</li><li>y</li><li>)</li><li> </li><li>a</li><li> </li><li>n</li><li>e</li><li>n</li><li>í</li><li> </li><li>v</li><li>l</li><li>o</li><li>ž</li><li>e</li><li>n</li><li>ý</li><li> </li><li>s</li><li>k</li><li>r</li><li>i</li><li>p</li><li>t</li><li>e</li><li>m</li><li> </li><li>a</li><li>ž</li><li> </li><li>p</li><li>o</li><li> </li><li>n</li><li>a</li><li>č</li><li>t</li><li>e</li><li>n</li><li>í</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>P</li><li>o</li><li> </li><li>k</li><li>a</li><li>ž</li><li>d</li><li>é</li><li> </li><li>z</li><li>m</li><li>ě</li><li>n</li><li>ě</li><li> </li><li>c</li><li>e</li><li>n</li><li> </li><li>n</li><li>e</li><li>b</li><li>o</li><li> </li><li>s</li><li>l</li><li>u</li><li>ž</li><li>e</li><li>b</li><li> </li><li>p</li><li>r</li><li>o</li><li>j</li><li>d</li><li>ě</li><li>t</li><li>e</li><li> </li><li>d</li><li>a</li><li>t</li><li>a</li><li> </li><li>z</li><li>n</li><li>o</li><li>v</li><li>u</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li></ol>
+
+    <div class="tip"><strong>Pravidlo, které se vyplatí:</strong> strukturovaná data nejsou copy. Když se rozhodujete, co do nich dát, vezměte to, co byste řekli zákazníkovi po telefonu — název, co děláte, kde, za kolik, jak vás najít. Přesně to systémy potřebují.</div>
+
+    <h2>Co to přinese</h2>
+
+    <p>Reálně: lepší šanci na rozšířené výsledky ve vyhledávání, jasnější entitu pro AI a méně dotazů „a co vlastně děláte". Není to záruka doporučení v ChatGPT — to nikdo nedá. Je to ale podmínka, bez které to nejde.</p>
+
+    <h2>Časté otázky</h2>
+    <h3>Co jsou strukturovaná data?</h3>
+    <p>Strojově čitelný popis obsahu ve formátu JSON-LD. Říká vyhledávačům a AI, kdo jste, co nabízíte, za kolik a na co se lidé ptají.</p>
+    <h3>Která strukturovaná data potřebuje malý web?</h3>
+    <p>Organization nebo LocalBusiness, WebSite, Service, FAQPage a BreadcrumbList. U článků BlogPosting. Víc typů obvykle nepřináší užitek.</p>
+    <h3>Musí být v datech ceny?</h3>
+    <p>Jen když jsou vidět na stránce. U individuálních zakázek cenu neuvádějte — popište, co ji určuje.</p>
+    <h3>Jak zkontrolovat, že data fungují?</h3>
+    <p>Google Rich Results Test a Schema.org validator. Zkontrolujte i to, že JSON je ve zdrojovém HTML a odpovídá viditelnému obsahu.</p>
+
+    <p class="inline-links"><strong>Souvisí:</strong> <a href="/geo">Viditelnost v AI (GEO)</a>, <a href="/weby-a-digitalni-prezentace">Weby a digitální prezentace</a>, <a href="/clanky/jak-se-dostat-do-ai-odpovedi">Jak se dostat do odpovědí AI</a></p>
+
+    <div class="cta-box">
+      <h2>Chcete to probrat?</h2>
+      <p>Napište mi, co děláte a co potřebujete vyřešit. Navrhnu další krok — nezávazně, do 24 hodin.</p>
+      <a href="/#poptavka" class="btn">Nezávazná poptávka</a>
+      <a href="tel:+420910121933" class="btn">+420 910 121 933</a>
+      <a href="mailto:jakub@jakubdigital.cz" class="btn">jakub@jakubdigital.cz</a>
+    </div>
+<section class="related" aria-label="Související články"><p class="related__h">Související</p><ul class="related__list"><li><a href="/clanky/jak-se-dostat-do-ai-odpovedi"><strong>Jak se dostat do odpovědí AI</strong><span>Šest kroků pro web.</span></a></li><li><a href="/clanky/co-je-geo"><strong>Co je GEO</strong><span>Základní vysvětlení.</span></a></li><li><a href="/clanky/geo-audit-v-5-krocich"><strong>GEO audit v 5 krocích</strong><span>Co zkontrolovat.</span></a></li><li><a href="/clanky/geo-pro-male-firmy"><strong>GEO pro malé firmy</strong><span>Lokální viditelnost.</span></a></li><li><a href="/clanky/"><strong>Všechny články</strong><span>Rozcestník.</span></a></li></ul></section>
+  </div>
+</article>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-top">
+   <div>
+    <a class="brand" href="/" aria-label="JakubDigital – úvod"><span class="brand-mark"><img src="/img/logo-jd.svg" alt="" width="32" height="32" decoding="async"></span><span>Jakub<span>Digital</span>.</span></a>
+    <div class="footer-intro"><p>Externí digitální partner pro živnostníky, malé firmy, e-shopy a organizace. Weby, produktová fotografie a katalogy, obsah, AI a praktická digitální pomoc. Liberec a celá Česká republika.</p></div>
+    <div class="footer-contact">
+      <a href="tel:+420910121933"><span class="fc-ico" aria-hidden="true">☎</span>+420 910 121 933</a>
+      <a href="mailto:jakub@jakubdigital.cz"><span class="fc-ico" aria-hidden="true">✉</span>jakub@jakubdigital.cz</a>
+      <span><span class="fc-ico" aria-hidden="true">◎</span>Liberec, Liberecký kraj</span>
+    </div>
+   </div>
+   <div class="footer-col"><h3>Služby</h3><a href="/weby-a-digitalni-prezentace">Weby a prezentace</a><a href="/produktova-fotografie">Produktová fotografie</a><a href="/obsah-a-site">Obsah a katalogy</a><a href="/ai-automatizace">AI a automatizace</a><a href="/pece-o-web">Péče o web</a><a href="/#cenik">Ceník</a></div><div class="footer-col"><h3>Spolupráce</h3><a href="/#pristup">Jak pracuji</a><a href="/#proces">Proces</a><a href="/#ukazky">Ukázky práce</a><a href="/#faq">Časté otázky</a><a href="/o-mne">O mně</a></div><div class="footer-col"><h3>Informace</h3><a href="/clanky/">Články</a><a href="/geo">Viditelnost v AI</a><a href="/tvorba-webu-liberec">Tvorba webu v Liberci</a><a href="/rezervace-a-portaly">Individuální projekty</a><a href="/gdpr">Ochrana osobních údajů</a><a href="/llms.txt">llms.txt</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 JakubDigital · Jakub Málek · Liberec</span><span>IČO: doplníme · Neplátce DPH · Ceny jsou konečné</span><span>Váš externí digitální partner.</span></div>
+ </div>
+</footer>
+
+<script src="/assets/js/site.js?v=30" defer></script>
+</body>
+</html>

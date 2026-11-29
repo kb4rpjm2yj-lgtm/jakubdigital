@@ -1,15 +1,33 @@
 {
   "name": "JakubDigital — weby, fotografie, obsah a AI",
   "short_name": "JakubDigital",
-  "description": "Externí digitální partner: weby, fotografie lidí i produktů, obsah, AI a digitální podpora. Liberec a celá ČR.",
+  "description": "Externí digitální partner: weby, produktová fotografie a prezentace, obsah a katalogy, AI a digitální asistence. Liberec a celá ČR.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f4f2eb",
   "theme_color": "#f4f2eb",
   "lang": "cs",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }
