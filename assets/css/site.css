@@ -869,3 +869,34 @@ body.modal-open #cookie-bar{display:none!important}
   .result-contact{grid-template-columns:1fr}
   .modal-step[data-modal-step="3"] .modal-buttons .btn{width:100%}
 }
+
+/* ---------- obrázky služeb jako jemný vodoznak v pozadí karty ---------- */
+.service-card{isolation:isolate}
+.service-card > div{position:relative;z-index:2}
+.service-card .service-art{
+  position:absolute;
+  right:-12%;
+  bottom:-18%;
+  width:78%;
+  height:104%;
+  max-width:none;
+  object-fit:cover;
+  object-position:58% 42%;
+  opacity:.18;
+  border-radius:0;
+  box-shadow:none;
+  filter:grayscale(1) contrast(.88) brightness(1.06);
+  mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(135% 125% at 84% 84%,#000 0%,rgba(0,0,0,.5) 38%,transparent 72%);
+  mask-image:radial-gradient(135% 125% at 84% 84%,#000 0%,rgba(0,0,0,.5) 38%,transparent 72%);
+  z-index:0;
+  pointer-events:none;
+}
+.service-card.dark .service-art{opacity:.20;filter:grayscale(1) contrast(.8) brightness(2.4);mix-blend-mode:screen}
+.service-card.blue .service-art,.service-card.lime .service-art{opacity:.16}
+@media (max-width:760px){
+  .service-card .service-art{width:92%;height:112%;right:-12%;bottom:-16%;opacity:.16}
+}
+
+/* vodoznak už není v toku CTA řádku — zrušit dřívější odsazení pro ikonu */
+.service-card .service-bottom{padding-right:0;min-height:0}
