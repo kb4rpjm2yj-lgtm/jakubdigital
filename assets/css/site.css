@@ -900,3 +900,6 @@ body.modal-open #cookie-bar{display:none!important}
 
 /* vodoznak už není v toku CTA řádku — zrušit dřívější odsazení pro ikonu */
 .service-card .service-bottom{padding-right:0;min-height:0}
+
+/* pátý pilíř: doplnit barvu, aby řada pěti karet byla vyvážená */
+.pillar-card:nth-child(5){background:#e4ddef}
