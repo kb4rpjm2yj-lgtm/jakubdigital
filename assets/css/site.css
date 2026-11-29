@@ -1134,3 +1134,8 @@ body.modal-open .mobile-cta{display:none}
 .work-card{position:relative}
 .work-card .work-link{position:static}
 .work-card .work-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+
+/* poznámka pod typy řešení */
+.work-note{font-size:12px;color:var(--muted);margin:16px 0 0;max-width:64ch;line-height:1.55;text-wrap:pretty}
+.work-note a{color:var(--orange-dark);text-decoration:none;border-bottom:1px solid rgba(184,67,42,.35)}
+.work-note a:hover{border-bottom-color:var(--orange-dark)}
