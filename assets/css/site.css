@@ -850,3 +850,9 @@ body.page-content{background:var(--paper)}
 
 /* cookie lišta nesmí překrývat otevřený poptávkový dialog */
 body.modal-open #cookie-bar{display:none!important}
+
+/* ---------- reduced motion: hero animace se vypíná, ale tiky musí být vidět ---------- */
+@media (prefers-reduced-motion:reduce){
+  .tick{animation:none!important;background:var(--lime)!important;border-color:var(--lime)!important;color:var(--ink)!important;opacity:1!important;transform:none!important}
+  .msg,.tasks,.win,.w-line,.w-hero,.w-card,.task{opacity:1!important;transform:none!important}
+}
