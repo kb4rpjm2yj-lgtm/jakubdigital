@@ -1,5 +1,6 @@
-/* JakubDigital — diagnostická hra „30 sekund“
- * 4 otázky → vyhodnocení potřeby → doporučená služba → volitelná poptávka.
+/* JakubDigital — diagnostická hra „30 sekund“ (v2)
+ * 4 nezávislé otázky: problém → překážka → stav → adaptivní rozsah.
+ * Skóre má důvěru, umí přiznat nejistotu a výsledek odkazuje na odpovědi.
  * Bez registrace, bez e-mailu pro zobrazení výsledku, odpovědi se neztrácejí.
  */
 (() => {
@@ -12,135 +13,187 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const track = (name, params) => { if (typeof window.jdTrack === 'function') window.jdTrack(name, params); };
 
-  const TEST_VERSION = '1.0';
+  const TEST_VERSION = '2.0';
   const QUESTION_SECONDS = 30;
+  const TOTAL_QUESTIONS = 4;
 
   const AREAS = {
-    WEB: { label: 'Weby a digitální prezentace' },
-    FOTO: { label: 'Produktová fotografie a produktová prezentace' },
-    CONTENT: { label: 'Obsah, katalogy a e-commerce podpora' },
-    AI: { label: 'AI, automatizace a digitální nástroje' },
-    ADMIN: { label: 'Digitální asistence a dlouhodobá podpora' },
-    CARE: { label: 'Péče o web' },
-    CONSULT: { label: 'Konzultace a školení' },
-    CUSTOM: { label: 'Individuální rozhovor' }
+    WEB: 'Weby a digitální prezentace',
+    FOTO: 'Produktová fotografie a produktová prezentace',
+    CONTENT: 'Obsah, katalogy a e-commerce podpora',
+    AI: 'AI, automatizace a digitální nástroje',
+    ADMIN: 'Digitální asistence a dlouhodobá podpora',
+    CARE: 'Péče o web',
+    CONSULT: 'Konzultace a školení',
+    CUSTOM: 'Individuální rozhovor'
   };
 
-  // Každá odpověď přiděluje body jedné nebo více oblastem.
-  const QUESTIONS = [
-    {
-      text: 'Co vám v práci poslední dobou nejvíc bere čas nebo energii?',
+  /* ---------- otázky ---------- */
+
+  const Q_PROBLEM = {
+    id: 'problem',
+    label: 'Problém',
+    text: 'Co vám v práci poslední dobou nejvíc bere čas nebo energii?',
+    options: [
+      { key: 'A', short: 'vám chybí vyřešený web', label: 'Nemám pořádně vyřešený web nebo prezentaci.', weights: { WEB: 3 } },
+      { key: 'B', short: 'nestíháte produkty a obsah', label: 'Nestíhám připravovat produkty, fotografie nebo obsah.', weights: { FOTO: 2, CONTENT: 2 } },
+      { key: 'C', short: 'se vám hromadí administrativa', label: 'Hromadí se mi administrativa a opakující se úkoly.', weights: { ADMIN: 3 } },
+      { key: 'D', short: 'vám chybí jistota, co má smysl', label: 'Vím, že by šlo práci dělat lépe, ale nevím jak.', weights: { CONSULT: 2, AI: 1 } }
+    ]
+  };
+
+  const Q_BARRIER = {
+    id: 'barrier',
+    label: 'Překážka',
+    text: 'Co je pro vás teď největší překážka?',
+    options: [
+      { key: 'A', short: 'nemáte čas', label: 'Nemám na to čas.', weights: { ADMIN: 2, CARE: 1 }, flags: { time: true } },
+      { key: 'B', short: 'nevíte, co přesně potřebujete', label: 'Nevím, co přesně potřebuju.', weights: { CONSULT: 3 }, flags: { needsConsult: true } },
+      { key: 'C', short: 'řešíte rozpočet', label: 'Nemám na to teď rozpočet.', weights: { CONSULT: 1 }, flags: { smallScope: true } },
+      { key: 'D', short: 'chybí vám know-how', label: 'Chybí mi know-how nebo člověk, který to udrží.', weights: { CONSULT: 2, ADMIN: 1 }, flags: { knowhow: true } }
+    ]
+  };
+
+  const Q_STATE = {
+    id: 'state',
+    label: 'Stav',
+    text: 'Co už dnes máte?',
+    options: [
+      { key: 'A', short: 'současný web už nefunguje', category: 'WEB', label: 'Web, který mi nefunguje nebo je zastaralý.', weights: { WEB: 3 } },
+      { key: 'B', short: 'se o web nikdo pravidelně nestará', category: 'CARE', label: 'Web mám, ale nikdo se o něj pravidelně nestará.', weights: { CARE: 3, ADMIN: 1 } },
+      { key: 'C', short: 'fotky a popisy produktů nejsou v pořádku', category: 'FOTO', label: 'Produkty, ale fotky a popisy nejsou v pořádku.', weights: { FOTO: 3, CONTENT: 1 } },
+      { key: 'D', short: 'obsah a katalog děláte nárazově', category: 'CONTENT', label: 'Základ mám, ale obsah a katalog se dělají nárazově.', weights: { CONTENT: 3, ADMIN: 1 } }
+    ]
+  };
+
+  // Adaptivní 4. otázka podle odpovědi na problém.
+  const SCOPE_QUESTIONS = {
+    A: {
+      id: 'scope', label: 'Rozsah',
+      text: 'Jaký web byste potřebovali?',
       options: [
-        { key: 'A', label: 'Nemám pořádně vyřešený web nebo prezentaci.', weights: { WEB: 3, CONTENT: 1 } },
-        { key: 'B', label: 'Nestíhám připravovat produkty, fotografie nebo obsah.', weights: { FOTO: 3, CONTENT: 2 } },
-        { key: 'C', label: 'Hromadí se mi administrativa a opakující se úkoly.', weights: { ADMIN: 3, AI: 1 } },
-        { key: 'D', label: 'Vím, že by šlo práci dělat lépe, ale nevím jak.', weights: { CONSULT: 3, AI: 1 } }
+        { key: 'A', short: 'jednostránkový', label: 'Jednostránkový web.', weights: { WEB: 2 }, scope: 'jednostránkový web' },
+        { key: 'B', short: '3–5 stránek', label: 'Menší web, zhruba 3–5 stránek.', weights: { WEB: 2 }, scope: 'web o 3–5 stránkách' },
+        { key: 'C', short: '5–7 stránek', label: 'Větší web, zhruba 5–7 stránek.', weights: { WEB: 2 }, scope: 'web o 5–7 stránkách' },
+        { key: 'D', short: 'rozsah upřesníme', label: 'Nevím, potřebuju poradit.', weights: { CONSULT: 1 }, scope: 'rozsah upřesníme' }
       ]
     },
-    {
-      text: 'Kdybyste mohli jednu věc předat někomu jinému, co by to bylo?',
+    B: {
+      id: 'scope', label: 'Rozsah',
+      text: 'Kolik produktů potřebujete vyfotit a popsat?',
       options: [
-        { key: 'A', label: 'Vytvořit nebo upravit web.', weights: { WEB: 3, CARE: 1 } },
-        { key: 'B', label: 'Nafotit, popsat a doplnit produkty.', weights: { FOTO: 2, CONTENT: 3 } },
-        { key: 'C', label: 'Pravidelně spravovat web, katalog nebo digitální agendu.', weights: { ADMIN: 2, CARE: 3 } },
-        { key: 'D', label: 'Najít chytřejší postup, nástroj nebo automatizaci.', weights: { AI: 3, CONSULT: 1 } }
+        { key: 'A', short: 'do 10 produktů', label: 'Do 10 produktů.', weights: { FOTO: 2 }, scope: 'do 10 produktů' },
+        { key: 'B', short: '10–50 produktů', label: 'Zhruba 10–50 produktů.', weights: { FOTO: 2 }, scope: '10–50 produktů' },
+        { key: 'C', short: 'více než 50 produktů', label: 'Více než 50 produktů.', weights: { FOTO: 2, CONTENT: 1 }, scope: 'více než 50 produktů' },
+        { key: 'D', short: 'rozsah upřesníme', label: 'Nevím, potřebuju poradit.', weights: { CONSULT: 1 }, scope: 'rozsah upřesníme' }
       ]
     },
-    {
-      text: 'Co vám dnes nejvíc chybí?',
+    C: {
+      id: 'scope', label: 'Rozsah',
+      text: 'Jak často byste pomoc využili?',
       options: [
-        { key: 'A', label: 'Důvěryhodná prezentace, která dobře vysvětluje, co nabízím.', weights: { WEB: 2, CONTENT: 1 } },
-        { key: 'B', label: 'Kvalitní fotografie a obsah, které pomohou prodávat.', weights: { FOTO: 2, CONTENT: 2 } },
-        { key: 'C', label: 'Čas a člověk, který dotahuje digitální a administrativní úkoly.', weights: { ADMIN: 3, CARE: 1 } },
-        { key: 'D', label: 'Jistota, co má smysl udělat a do čeho neinvestovat.', weights: { CONSULT: 3, AI: 1 } }
+        { key: 'A', short: 'jednorázově', label: 'Jednorázově — teď potřebuju vyřešit konkrétní věc.', weights: { ADMIN: 1, CARE: 1 }, scope: 'jednorázová výpomoc' },
+        { key: 'B', short: 'pravidelně měsíčně', label: 'Pravidelně, měsíčně.', weights: { ADMIN: 2 }, scope: 'pravidelná měsíční spolupráce' },
+        { key: 'C', short: 'častěji, týdně', label: 'Často, v podstatě průběžně.', weights: { ADMIN: 2 }, scope: 'pravidelná průběžná spolupráce' },
+        { key: 'D', short: 'rozsah upřesníme', label: 'Nevím, potřebuju poradit.', weights: { CONSULT: 1 }, scope: 'rozsah upřesníme' }
       ]
     },
-    {
-      text: 'Jaký výsledek by vám nejvíc pomohl?',
+    D: {
+      id: 'scope', label: 'Rozsah',
+      text: 'Co byste potřebovali vyřešit nejdřív?',
       options: [
-        { key: 'A', label: 'Hotový web nebo lepší online prezentace.', weights: { WEB: 3 } },
-        { key: 'B', label: 'Připravený katalog a produktový obsah.', weights: { CONTENT: 3, FOTO: 1 } },
-        { key: 'C', label: 'Pravidelná pomoc a méně starostí.', weights: { ADMIN: 2, CARE: 3 } },
-        { key: 'D', label: 'Jednodušší proces, automatizace nebo konkrétní rada.', weights: { AI: 2, CONSULT: 2 } }
+        { key: 'A', short: 'ujasnit priority', label: 'Ujasnit si, co má smysl a do čeho neinvestovat.', weights: { CONSULT: 3 }, scope: 'konzultace priorit' },
+        { key: 'B', short: 'pochopit AI a nástroje', label: 'Pochopit, jak využít AI a nástroje v praxi.', weights: { AI: 2, CONSULT: 1 }, scope: 'školení AI a nástrojů' },
+        { key: 'C', short: 'automatizovat proces', label: 'Zautomatizovat konkrétní opakující se proces.', weights: { AI: 2 }, scope: 'automatizace procesu' },
+        { key: 'D', short: 'rozsah upřesníme', label: 'Nevím, potřebuju poradit.', weights: { CONSULT: 1 }, scope: 'rozsah upřesníme' }
       ]
     }
-  ];
+  };
+
+  /* ---------- výsledky ---------- */
 
   const RESULTS = {
     WEB: {
       title: 'Vaše prezentace neukazuje naplno, co nabízíte.',
-      text: 'Z odpovědí vyplývá, že největší prostor je v samotném webu — struktuře, textu a tom, jak rychle člověk pochopí, co děláte. Nejde o novou grafiku za každou cenu: často stačí web přestavět tak, aby fungoval pro lidi i pro vyhledávání.',
+      text: 'Největší prostor je v samotném webu — struktuře, textu a tom, jak rychle člověk pochopí, co děláte. Často to není o nové grafice za každou cenu, ale o přestavbě tak, aby web fungoval pro lidi i pro vyhledávání.',
       service: 'Weby a digitální prezentace',
-      areas: ['Web a digitální prezentace', 'Obsah a komunikace'],
       cta: 'Probrat nový web'
     },
     FOTO: {
       title: 'Produkty potřebují lepší prezentaci.',
-      text: 'Podle odpovědí hraje hlavní roli produkt — fotografie, detaily, varianty a to, jak produkt vypadá na webu nebo v e-shopu. Produktová fotografie a katalog jsou přesně to, co tuhle část posune.',
+      text: 'Hlavní roli hraje produkt — fotografie, detaily, varianty a to, jak vypadá na webu nebo v e-shopu. Produktová fotografie a katalog jsou přesně to, co tuhle část posune.',
       service: 'Produktová fotografie a produktová prezentace',
-      areas: ['Produktová fotografie a katalog', 'Produktový katalog a e-shop'],
       cta: 'Poptat produktové foto'
     },
     CONTENT: {
       title: 'Obsah se tvoří pomalu a nepravidelně.',
       text: 'Odpovědi ukazují na obsah jako na úzké místo — texty, produktové popisy nebo katalog. Pomůže jasný rozsah a pravidelný režim, ne jednorázový nával, který za měsíc skončí.',
       service: 'Obsah, katalogy a e-commerce podpora',
-      areas: ['Obsah a komunikace', 'Produktový katalog a e-shop'],
       cta: 'Probrat obsah a katalog'
     },
     ADMIN: {
       title: 'Nejvíc vás nebrzdí nedostatek nápadů. Chybí vám čas na jejich dotažení.',
-      text: 'Z odpovědí vyplývá, že se vám hromadí opakující se digitální úkoly. Místo dalšího nástroje možná potřebujete pravidelnou pomoc s webem, katalogem nebo obsahem v jasně domluveném rozsahu.',
+      text: 'Hromadí se opakující se digitální úkoly. Místo dalšího nástroje možná potřebujete pravidelnou pomoc s webem, katalogem nebo obsahem v jasně domluveném rozsahu — s pevnou kapacitou a reakční dobou.',
       service: 'Digitální asistence a dlouhodobá podpora',
-      areas: ['Digitální asistence'],
       cta: 'Probrat, co můžu předat'
     },
     CARE: {
       title: 'Web existuje, ale nikdo se o něj pravidelně nestará.',
-      text: 'Odpovědi ukazují na provozní část: úpravy, aktualizace a drobnou péči, která se odkládá. Řešením bývá domluvená pravidelná kapacita, ne velký projekt.',
+      text: 'Jde spíš o provoz než o velký projekt: úpravy, aktualizace a drobná péče, která se odkládá. Řešením bývá domluvená pravidelná kapacita, ne stavba od nuly.',
       service: 'Péče o web',
-      areas: ['Digitální asistence'],
       cta: 'Probrat péči o web'
     },
     AI: {
       title: 'Příliš mnoho práce se stále opakuje.',
-      text: 'Podle odpovědí je prostor v automatizaci a propojení nástrojů. Smysl to má tam, kde se opakuje stejný postup — ne jako cíl sám o sobě. Nejdřív se podíváme, co se skutečně vyplatí zjednodušit.',
+      text: 'Prostor je v automatizaci a propojení nástrojů. Smysl to má tam, kde se opakuje stejný postup — ne jako cíl sám o sobě. Nejdřív se podíváme, co se skutečně vyplatí zjednodušit.',
       service: 'AI, automatizace a digitální nástroje',
-      areas: ['AI a automatizace', 'Mikroaplikace a digitální systémy'],
       cta: 'Probrat automatizaci'
     },
     CONSULT: {
       title: 'Nejdřív potřebujete vědět, co dává smysl.',
-      text: 'Z odpovědí vyplývá, že vám chybí spíš jistota než konkrétní služba. Krátká konzultace pomůže určit priority a říct narovinu, co má smysl a co ne.',
+      text: 'Chybí spíš jistota než konkrétní služba. Krátká konzultace pomůže určit priority a říct narovinu, co má smysl a co ne — včetně toho, co zvládnete sami.',
       service: 'Konzultace a školení',
-      areas: ['Školení a konzultace'],
       cta: 'Domluvit konzultaci'
     },
     CUSTOM: {
       title: 'Váš problém je konkrétní, ale nevejde se do jedné škatulky.',
-      text: 'Z odpovědí nejde jednoznačně určit jednu oblast — a to je v pořádku. Nejlepší další krok je krátký rozhovor, kde si to projdeme spolu.',
+      text: 'Z odpovědí nejde jednoznačně určit jednu oblast — a to je v pořádku. Nejlepší další krok je krátký rozhovor, kde si to projdeme spolu a řeknu narovinu, co dává smysl.',
       service: 'Individuální rozhovor',
-      areas: ['Digitální asistence'],
       cta: 'Domluvit rozhovor'
     }
   };
+
+  const FIRST_STEPS = {
+    needsConsult: 'Krátký rozhovor, kde si ujasníme priority a rozsah.',
+    time: 'Domluvíme rozsah a pravidelnou kapacitu, aby práce nevisela na vás.',
+    smallScope: 'Začneme menším krokem a rozšíříme podle výsledku.',
+    knowhow: 'Předám know-how nebo proškolím, aby to zvládl váš tým.',
+    default: 'Krátký rozhovor a písemná nabídka s pevným rozsahem.'
+  };
+
+  /* ---------- stav ---------- */
 
   const storageKey = 'jd_diag_session';
   const state = {
     sessionId: null,
     startedAt: null,
     durationSec: 0,
+    questions: [],
     answers: [],
     index: 0,
     noTimer: false,
     timer: null,
     remaining: QUESTION_SECONDS,
+    questionStartedAt: 0,
+    latencies: [],
     scores: {},
     primary: null,
     secondary: null,
+    confidence: 0,
+    scope: null,
+    barrier: null,
     completed: false,
-    lastFocus: null,
-    leadSent: false
+    lastFocus: null
   };
 
   const screens = {};
@@ -159,9 +212,7 @@
   }
 
   function showScreen(name) {
-    Object.entries(screens).forEach(([key, screen]) => {
-      screen.classList.toggle('active', key === name);
-    });
+    Object.entries(screens).forEach(([key, screen]) => screen.classList.toggle('active', key === name));
     const dialog = $('.diag-modal', modal);
     if (dialog) dialog.scrollTop = 0;
     const focusTarget = screens[name]?.querySelector('button:not([disabled]), input, select, textarea');
@@ -177,15 +228,19 @@
     stopTimer();
     state.startedAt = null;
     state.durationSec = 0;
+    state.questions = [Q_PROBLEM, Q_BARRIER, Q_STATE, null];
     state.answers = [];
     state.index = 0;
     state.noTimer = false;
     state.remaining = QUESTION_SECONDS;
+    state.latencies = [];
     state.scores = {};
     state.primary = null;
     state.secondary = null;
+    state.confidence = 0;
+    state.scope = null;
+    state.barrier = null;
     state.completed = false;
-    state.leadSent = false;
     state.sessionId = newSessionId();
   }
 
@@ -200,6 +255,9 @@
   }
 
   function closeModal() {
+    if (!state.completed && state.answers.length) {
+      track('diagnostic_abandon', { test_version: TEST_VERSION, answered: state.answers.length });
+    }
     stopTimer();
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
@@ -207,7 +265,7 @@
     if (state.lastFocus && typeof state.lastFocus.focus === 'function') state.lastFocus.focus();
   }
 
-  /* ---------- otázky a časomíra ---------- */
+  /* ---------- průchod hrou ---------- */
 
   function startGame(noTimer) {
     resetState();
@@ -217,15 +275,27 @@
     renderQuestion();
   }
 
+  function currentQuestion() {
+    return state.questions[state.index];
+  }
+
   function renderQuestion() {
-    const question = QUESTIONS[state.index];
+    const question = currentQuestion();
     if (!question) return finishGame(false);
     const number = state.index + 1;
+    state.questionStartedAt = Date.now();
 
-    $('#diagCounter').textContent = `Otázka ${number} ze ${QUESTIONS.length}`;
+    $('#diagCounter').textContent = `Otázka ${number} ze ${TOTAL_QUESTIONS} · ${question.label}`;
     $('#diagQuestion').textContent = question.text;
     const progress = $('#diagProgress');
-    if (progress) progress.style.width = `${((number - 1) / QUESTIONS.length) * 100}%`;
+    if (progress) progress.style.width = `${((number - 1) / TOTAL_QUESTIONS) * 100}%`;
+
+    const hint = $('#diagInlineHint');
+    if (hint) {
+      if (number === 3) { hint.textContent = 'Půlka za námi. Poslední dvě otázky upřesní rozsah.'; hint.hidden = false; }
+      else if (number === 4) { hint.textContent = 'Poslední otázka — upřesní, co má smysl řešit.'; hint.hidden = false; }
+      else { hint.hidden = true; }
+    }
 
     const options = $('#diagOptions');
     options.innerHTML = '';
@@ -236,12 +306,12 @@
       button.dataset.key = option.key;
       button.innerHTML = `<span class="diag-key">${option.key}</span><span class="diag-option-text"></span>`;
       $('.diag-option-text', button).textContent = option.label;
-      button.addEventListener('click', () => answer(option));
+      button.addEventListener('click', () => answer(option, button));
       options.appendChild(button);
     });
 
     showScreen('question');
-    setLive(`Otázka ${number} ze ${QUESTIONS.length}: ${question.text}`);
+    setLive(`Otázka ${number} ze ${TOTAL_QUESTIONS}: ${question.text}`);
     startTimer();
   }
 
@@ -266,10 +336,7 @@
   }
 
   function stopTimer() {
-    if (state.timer) {
-      window.clearInterval(state.timer);
-      state.timer = null;
-    }
+    if (state.timer) { window.clearInterval(state.timer); state.timer = null; }
   }
 
   function updateTimerDisplay() {
@@ -281,26 +348,45 @@
     timerEl.classList.toggle('is-low', state.remaining <= 10);
   }
 
-  function answer(option) {
+  function answer(option, button) {
     stopTimer();
-    const question = QUESTIONS[state.index];
+    const question = currentQuestion();
+    const latency = Math.max(0, Date.now() - state.questionStartedAt);
+    state.latencies.push(latency);
     state.answers.push({
+      id: question.id,
       question: state.index + 1,
       questionText: question.text,
       key: option.key,
       answer: option.label,
-      weights: option.weights
+      short: option.short,
+      weights: option.weights,
+      flags: option.flags || {},
+      category: option.category || null,
+      scope: option.scope || null
     });
+
+    if (button) button.classList.add('is-picked');
     track('diagnostic_answer', {
       test_version: TEST_VERSION,
-      question: state.index + 1,
-      choice: option.key,
+      question_id: question.id,
+      question_index: state.index + 1,
+      answer_id: option.key,
+      latency_ms: latency,
       seconds_left: state.noTimer ? null : state.remaining
     });
     setLive(`Odpověď ${option.key} uložena.`);
-    state.index += 1;
-    if (state.index >= QUESTIONS.length) finishGame(false);
-    else renderQuestion();
+
+    // adaptivní 4. otázka podle odpovědi na problém
+    if (question.id === 'problem') {
+      state.questions[3] = SCOPE_QUESTIONS[option.key] || SCOPE_QUESTIONS.D;
+    }
+
+    window.setTimeout(() => {
+      state.index += 1;
+      if (state.index >= TOTAL_QUESTIONS) finishGame(false);
+      else renderQuestion();
+    }, button ? 180 : 0);
   }
 
   function handleTimeout() {
@@ -308,7 +394,7 @@
     const info = $('#timeoutInfo');
     if (info) {
       info.textContent = state.answers.length
-        ? `Máte uloženo ${state.answers.length} z ${QUESTIONS.length} odpovědí. O nic nepřicházíte.`
+        ? `Máte uloženo ${state.answers.length} ze ${TOTAL_QUESTIONS} odpovědí. O nic nepřicházíte.`
         : 'Zatím nemáte žádnou odpověď — můžete pokračovat bez časomíry.';
     }
     const resultBtn = $('#timeoutResult');
@@ -319,7 +405,7 @@
 
   function finishGame(fromTimeout) {
     stopTimer();
-    state.completed = !fromTimeout || state.answers.length === QUESTIONS.length;
+    state.completed = !fromTimeout || state.answers.length === TOTAL_QUESTIONS;
     state.durationSec = state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : 0;
     computeResult();
     track('diagnostic_complete', {
@@ -334,48 +420,134 @@
       primary: state.primary,
       secondary: state.secondary,
       recommended_service: RESULTS[state.primary].service,
+      confidence: state.confidence,
+      scope: state.scope || '',
+      barrier: state.barrier || '',
       completed: state.completed
     });
     showScreen('result');
   }
 
+  /* ---------- vyhodnocení ---------- */
+
   function computeResult() {
     const scores = {};
     Object.keys(AREAS).forEach((key) => { scores[key] = 0; });
-    state.answers.forEach((answerItem) => {
-      Object.entries(answerItem.weights || {}).forEach(([category, points]) => {
+
+    const apply = (weights) => {
+      Object.entries(weights || {}).forEach(([category, points]) => {
         scores[category] = (scores[category] || 0) + points;
       });
-    });
+    };
+
+    state.answers.forEach((item) => apply(item.weights));
+
+    const barrierAnswer = state.answers.find((item) => item.id === 'barrier');
+    const scopeAnswer = state.answers.find((item) => item.id === 'scope');
+    const flags = barrierAnswer?.flags || {};
+    state.barrier = flags.needsConsult ? 'needsConsult'
+      : flags.time ? 'time'
+      : flags.smallScope ? 'smallScope'
+      : flags.knowhow ? 'knowhow'
+      : null;
+    state.scope = scopeAnswer?.scope || null;
     state.scores = scores;
 
+    // hodnocení domény bez poradenských bodů
+    const domainEntries = Object.entries(scores)
+      .filter(([key]) => key !== 'CONSULT' && key !== 'CUSTOM')
+      .sort((a, b) => b[1] - a[1]);
     const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
     const [top, second] = ranked;
     const answered = state.answers.length;
+    const margin = top ? top[1] - (second ? second[1] : 0) : 0;
 
-    if (answered === 0 || !top || top[1] < 3) {
+    // důvěra: marže, počet odpovědí, rychlost klikání
+    const avgLatency = state.latencies.length
+      ? state.latencies.reduce((sum, value) => sum + value, 0) / state.latencies.length
+      : 0;
+    let confidence = 32 + margin * 7 + answered * 5;
+    if (answered >= 3 && avgLatency < 1400) confidence -= 18; // rychlé proklikání
+    if (flags.needsConsult) confidence = Math.max(confidence, 70);
+    confidence = Math.max(25, Math.min(85, Math.round(confidence)));
+    state.confidence = confidence;
+
+    const domainTop = domainEntries[0];
+    const domainSecond = domainEntries[1];
+
+    if (answered === 0) {
       state.primary = 'CUSTOM';
       state.secondary = null;
       return;
     }
-    state.primary = top[0];
-    state.secondary = second && second[1] > 0 && top[1] - second[1] <= 1 ? second[0] : null;
+
+    if (flags.needsConsult) {
+      state.primary = 'CONSULT';
+      state.secondary = domainTop && domainTop[1] >= 4 ? domainTop[0] : null;
+      return;
+    }
+
+    if (!domainTop || domainTop[1] < 3 || confidence < 45) {
+      state.primary = 'CUSTOM';
+      state.secondary = null;
+      return;
+    }
+
+    state.primary = domainTop[0];
+    state.secondary = domainSecond && domainSecond[1] > 0 && domainTop[1] - domainSecond[1] <= 2
+      ? domainSecond[0]
+      : null;
   }
 
   /* ---------- výsledek ---------- */
 
+  function buildWhy() {
+    const problem = state.answers.find((item) => item.id === 'problem');
+    const stateAnswer = state.answers.find((item) => item.id === 'state');
+    if (!problem) return '';
+    let text = `Vyšlo to z toho, že ${problem.short}.`;
+    if (stateAnswer && stateAnswer.category && stateAnswer.category !== state.primary) {
+      text += ` Souvisí to i s tím, že ${stateAnswer.short}.`;
+    }
+    return text;
+  }
+
   function renderResult() {
     const result = RESULTS[state.primary];
+
     $('#resultTitle').textContent = result.title;
     $('#resultText').textContent = result.text;
 
     const chip = $('#resultService');
     if (chip) chip.textContent = result.service;
 
+    const why = $('#resultWhy');
+    if (why) why.textContent = buildWhy();
+
+    const step = $('#resultStep');
+    if (step) step.textContent = FIRST_STEPS[state.barrier] || FIRST_STEPS.default;
+
+    const scope = $('#resultScope');
+    if (scope) {
+      if (state.scope && state.scope !== 'rozsah upřesníme') {
+        scope.textContent = `Orientační rozsah podle odpovědí: ${state.scope}.`;
+        scope.hidden = false;
+      } else {
+        scope.hidden = true;
+      }
+    }
+
+    const confidenceEl = $('#resultConfidence');
+    if (confidenceEl) {
+      const level = state.confidence >= 75 ? 'vysoká' : state.confidence >= 55 ? 'střední' : 'nižší';
+      confidenceEl.textContent = `Jistota výsledku: ${level}`;
+      confidenceEl.dataset.level = level;
+    }
+
     const secondaryEl = $('#resultSecondary');
     if (secondaryEl) {
       if (state.secondary && state.secondary !== state.primary) {
-        secondaryEl.textContent = `Může s tím souviset i: ${AREAS[state.secondary].label}.`;
+        secondaryEl.textContent = `Může s tím souviset i: ${AREAS[state.secondary]}.`;
         secondaryEl.hidden = false;
       } else {
         secondaryEl.hidden = true;
@@ -387,23 +559,22 @@
 
     const incomplete = $('#resultIncomplete');
     if (incomplete) {
-      incomplete.hidden = state.answers.length === QUESTIONS.length;
-      incomplete.textContent = `Odpověděli jste na ${state.answers.length} ze ${QUESTIONS.length} otázek — výsledek je orientační. Můžete si projít i zbytek.`;
+      incomplete.hidden = state.answers.length === TOTAL_QUESTIONS;
+      incomplete.textContent = `Odpověděli jste na ${state.answers.length} ze ${TOTAL_QUESTIONS} otázek — výsledek je orientační. Můžete si projít i zbytek.`;
     }
   }
+
+  /* ---------- poptávka ---------- */
 
   function startLead() {
     const result = RESULTS[state.primary];
     const message = $('#leadMessage');
     if (message && !message.value.trim()) {
-      const answers = state.answers.map((item) => `${item.question}. ${item.answer}`).join(' ');
-      message.value = `Z 30sekundové výzvy mi vyšlo: ${result.service}. ${answers ? 'Odpovědi: ' + answers : ''}`;
+      message.value = `Z 30sekundové výzvy mi vyšlo: ${result.service}.`;
     }
-    track('lead_form_open', { test_version: TEST_VERSION, primary: state.primary });
+    track('lead_form_open', { test_version: TEST_VERSION, primary: state.primary, confidence: state.confidence });
     showScreen('lead');
   }
-
-  /* ---------- odeslání poptávky ---------- */
 
   function setStatus(message, kind) {
     const status = $('#leadStatus');
@@ -434,12 +605,17 @@
         completed: state.completed,
         answered: state.answers.length,
         durationSec: state.durationSec,
+        avgLatencyMs: state.latencies.length ? Math.round(state.latencies.reduce((a, b) => a + b, 0) / state.latencies.length) : null,
         noTimer: state.noTimer,
-        answers: state.answers.map((item) => ({ question: item.question, key: item.key, answer: item.answer })),
+        answers: state.answers.map((item) => ({ id: item.id, question: item.question, key: item.key, answer: item.answer })),
         scores: state.scores,
         primary: state.primary,
         secondary: state.secondary,
-        recommendedService: RESULTS[state.primary].service
+        confidence: state.confidence,
+        scope: state.scope,
+        barrier: state.barrier,
+        recommendedService: RESULTS[state.primary].service,
+        firstStep: FIRST_STEPS[state.barrier] || FIRST_STEPS.default
       }
     };
   }
@@ -472,8 +648,7 @@
       let data = {};
       try { data = await response.json(); } catch (error) {}
       if (response.ok && data.ok) {
-        state.leadSent = true;
-        track('lead_submit_success', { test_version: TEST_VERSION, primary: state.primary, recommended_service: RESULTS[state.primary].service });
+        track('lead_submit_success', { test_version: TEST_VERSION, primary: state.primary, recommended_service: RESULTS[state.primary].service, confidence: state.confidence });
         showScreen('done');
       } else if (response.status === 429) {
         setStatus('Z jednoho zařízení už dnes přišlo víc poptávek. Zkuste to za chvíli, nebo napište přímo na jakub@jakubdigital.cz.', 'error');
@@ -493,10 +668,7 @@
   /* ---------- ovládání ---------- */
 
   $$('[data-open-diag]').forEach((button) => {
-    button.addEventListener('click', (event) => {
-      event.preventDefault();
-      openModal(button);
-    });
+    button.addEventListener('click', (event) => { event.preventDefault(); openModal(button); });
   });
 
   $('#diagClose')?.addEventListener('click', closeModal);
@@ -506,14 +678,13 @@
     if (!modal.classList.contains('open')) return;
     if (event.key === 'Escape') { event.preventDefault(); closeModal(); return; }
 
-    const questionScreen = screens.question?.classList.contains('active');
-    if (questionScreen) {
-      const key = event.key.toUpperCase();
+    if (screens.question?.classList.contains('active')) {
       const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+      const key = event.key.toUpperCase();
       const letter = map[event.key] || (['A', 'B', 'C', 'D'].includes(key) ? key : null);
       if (letter) {
-        const option = QUESTIONS[state.index]?.options.find((item) => item.key === letter);
-        if (option) { event.preventDefault(); answer(option); }
+        const option = currentQuestion()?.options.find((item) => item.key === letter);
+        if (option) { event.preventDefault(); answer(option, $(`.diag-option[data-key="${letter}"]`)); }
       }
     }
 
@@ -532,7 +703,7 @@
   $('#diagNoTimer')?.addEventListener('click', () => startGame(true));
   $('#timeoutContinue')?.addEventListener('click', () => {
     state.noTimer = true;
-    state.index = Math.min(state.answers.length, QUESTIONS.length - 1);
+    state.index = Math.min(state.answers.length, TOTAL_QUESTIONS - 1);
     renderQuestion();
   });
   $('#timeoutResult')?.addEventListener('click', () => finishGame(true));

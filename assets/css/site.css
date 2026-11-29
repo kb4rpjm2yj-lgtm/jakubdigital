@@ -980,3 +980,16 @@ body.modal-open .mobile-cta{display:none}
 /* ---------- dotykové cíle ≥44 px (přístupnost) ---------- */
 .modal-close{width:44px;height:44px}
 .diag-link{min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- hra v2: důvěra, „proč“, první krok, mikroanimace ---------- */
+.diag-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.diag-chip{margin:0}
+.diag-confidence{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fffefa;white-space:nowrap}
+.diag-confidence[data-level="nižší"]{color:#8a4b2a;border-color:rgba(184,67,42,.4);background:#fdf2ec}
+.diag-why{font-size:12.5px;line-height:1.55;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:0 0 15px}
+.diag-next{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:0 0 14px}
+.diag-next-label{font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-dark);margin-bottom:5px}
+.diag-next p{margin:0;font-size:13.5px;line-height:1.5;color:#313a34}
+.diag-scope{font-size:12px;color:var(--muted);margin:0 0 12px}
+.diag-inline-hint{font-size:11.5px;color:var(--orange-dark);font-weight:700;margin:10px 0 0}
+.diag-option.is-picked{border-color:var(--orange);background:#fff0e9;transform:scale(.995)}

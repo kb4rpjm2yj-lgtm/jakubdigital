@@ -11,7 +11,7 @@ Osobní web Jakuba Málka (jakubdigital.cz) — externí digitální partner pro
 - `assets/css/content.css` — obsahové stránky (články, reference, služby, GDPR), scope `.page-content`.
 - `assets/fonts/*.woff2` — lokální variabilní fonty (latin + latin-ext), žádné externí Google Fonts.
 - `assets/js/site.js` — mobilní navigace, sticky CTA, zvýraznění aktuální stránky.
-- `assets/js/game.js` — diagnostická hra „30 sekund“ (4 otázky → výsledek → volitelná poptávka) + odesílání na `/api/contact`.
+- `assets/js/game.js` — diagnostická hra „30 sekund“ v2: problém → překážka → stav → adaptivní rozsah, skóre s jistotou výsledku, volitelná poptávka + odesílání na `/api/contact`.
 - `assets/js/track.js` — GA4 události (hra, funnel, zobrazení služeb).
 
 ## Struktura
@@ -24,7 +24,7 @@ Osobní web Jakuba Málka (jakubdigital.cz) — externí digitální partner pro
 
 ## Poptávkový formulář a diagnostická hra
 
-Vstupem je diagnostická hra „30 sekund“ (4 otázky, časomíra 30 s na otázku, možnost hrát bez časomíry). Výsledek se zobrazí bez e-mailu; volitelná poptávka je předvyplněná odpověďmi a odesílá JSON na `/api/contact`
+Vstupem je diagnostická hra „30 sekund“ (4 otázky: problém, překážka, stav a adaptivní rozsah; časomíra 30 s na otázku, možnost hrát bez časomíry). Výsledek se zobrazí bez e-mailu; volitelná poptávka je předvyplněná odpověďmi a odesílá JSON na `/api/contact`
 (Cloudflare Pages Function, `functions/api/contact.js`), která odešle e-mail přes iCloud SMTP
 (`smtp.mail.me.com:587`, STARTTLS) na `jakub@jakubdigital.cz`.
 

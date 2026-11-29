@@ -69,6 +69,9 @@ function formatDiagnostic(d) {
     `Test: v${clean(d.version, 10)} · dokončeno: ${d.completed ? 'ano' : 'ne'} · odpovědí: ${num(d.answered)}/4 · čas: ${num(d.durationSec)} s · ${d.noTimer ? 'bez časomíry' : 's časomírou'}`,
     `Hlavní oblast: ${clean(d.primary, 30)}${d.secondary ? ' / ' + clean(d.secondary, 30) : ''}`,
     `Doporučená služba: ${clean(d.recommendedService, 120)}`,
+    `Jistota: ${num(d.confidence)} % · rozsah: ${clean(d.scope, 60) || '—'} · překážka: ${clean(d.barrier, 30) || '—'}`,
+    `První krok: ${clean(d.firstStep, 160) || '—'}`,
+    `Průměrná doba odpovědi: ${num(d.avgLatencyMs)} ms`,
     `Skóre: ${scores || '—'}`,
     'Odpovědi:',
     answers || '  (žádné)'

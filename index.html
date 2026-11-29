@@ -180,11 +180,11 @@
   ]
 }
 </script>
-<script src="/analytics.js?v=12"></script>
+<script src="/analytics.js?v=13"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L9LH3NKXZY"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/site.css?v=12">
+<link rel="stylesheet" href="/assets/css/site.css?v=13">
 
 
 <script type="application/ld+json">
@@ -545,6 +545,7 @@
    <div class="diag-timerbar" aria-hidden="true"><span id="diagTimerBar"></span></div>
    <h2 id="diagQuestion"></h2>
    <div class="diag-options" id="diagOptions" role="group" aria-labelledby="diagQuestion"></div>
+   <p class="diag-inline-hint" id="diagInlineHint" hidden></p>
    <p class="diag-fine">Můžete mačkat klávesy A, B, C, D. Když čas vyprší, o odpovědi nepřijdete.</p>
   </div>
 
@@ -559,9 +560,18 @@
   </div>
 
   <div class="diag-screen" data-screen="result">
-   <div class="diag-chip">Doporučená oblast: <strong id="resultService"></strong></div>
+   <div class="diag-topline">
+    <div class="diag-chip">Doporučená oblast: <strong id="resultService"></strong></div>
+    <span class="diag-confidence" id="resultConfidence"></span>
+   </div>
    <h2 id="resultTitle"></h2>
    <p class="diag-result-text" id="resultText"></p>
+   <p class="diag-why" id="resultWhy"></p>
+   <div class="diag-next">
+    <div class="diag-next-label">První krok</div>
+    <p id="resultStep"></p>
+   </div>
+   <p class="diag-scope" id="resultScope" hidden></p>
    <p class="diag-secondary" id="resultSecondary" hidden></p>
    <p class="diag-note" id="resultIncomplete" hidden></p>
    <div class="diag-result-actions">
@@ -609,8 +619,8 @@
   </div>
  </div>
 </div>
-<script src="/assets/js/site.js?v=12" defer></script>
-<script src="/assets/js/track.js?v=12" defer></script>
-<script src="/assets/js/game.js?v=12" defer></script>
+<script src="/assets/js/site.js?v=13" defer></script>
+<script src="/assets/js/track.js?v=13" defer></script>
+<script src="/assets/js/game.js?v=13" defer></script>
 </body>
 </html>
