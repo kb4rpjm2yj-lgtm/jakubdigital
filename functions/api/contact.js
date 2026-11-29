@@ -217,18 +217,15 @@ export async function onRequestPost(context) {
     await sendMail(env, { name, email, company, phone, websiteUrl, segment, timing, budget, source, consent, services, message, diagnosticText });
 
     // Uložení do D1 (nikdy nesmí rozbít odeslání e-mailu.)
-    let dbSaved = false;
-    let dbError = null;
     try {
       const diagnostic = payload.diagnostic && typeof payload.diagnostic === 'object' ? payload.diagnostic : null;
       if (diagnostic) await saveSession(env, diagnostic, source || null);
-      dbSaved = await saveLead(env, { name, email, company, phone, websiteUrl, message, timing, budget, source, diagnostic });
-    } catch (dbErrorCaught) {
-      dbError = String(dbErrorCaught && dbErrorCaught.message || dbErrorCaught);
-      console.error('db store failed', dbError);
+      await saveLead(env, { name, email, company, phone, websiteUrl, message, timing, budget, source, diagnostic });
+    } catch (dbError) {
+      console.error('db store failed', dbError && dbError.message);
     }
 
-    return json({ ok: true, dbSaved, dbError });
+    return json({ ok: true });
   } catch (err) {
     console.error('contact send failed', err && err.message);
     return json({ ok: false, error: 'send_failed' }, 502);
