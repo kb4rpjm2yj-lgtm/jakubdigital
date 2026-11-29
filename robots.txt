@@ -25,3 +25,5 @@ Allow: /
 
 # Plné znění pro jazykové modely: /llms.txt
 Sitemap: https://jakubdigital.cz/sitemap.xml
+
+# deploy-probe-20261129
