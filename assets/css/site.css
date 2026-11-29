@@ -856,3 +856,16 @@ body.modal-open #cookie-bar{display:none!important}
   .tick{animation:none!important;background:var(--lime)!important;border-color:var(--lime)!important;color:var(--ink)!important;opacity:1!important;transform:none!important}
   .msg,.tasks,.win,.w-line,.w-hero,.w-card,.task{opacity:1!important;transform:none!important}
 }
+
+/* ---------- potvrzení poptávky: kontaktní karty ---------- */
+.result-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 20px}
+.result-contact a{display:flex;align-items:center;gap:11px;padding:13px 14px;background:#fffefa;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.result-contact a:hover{border-color:var(--orange-dark);transform:translateY(-1px)}
+.result-contact .rc-ico{width:34px;height:34px;border-radius:10px;background:#ecefe3;display:grid;place-items:center;font-size:15px;flex:none}
+.result-contact strong{display:block;font-size:13px;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+.result-contact small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+.modal-step[data-modal-step="3"] .modal-buttons{justify-content:flex-end}
+@media (max-width:520px){
+  .result-contact{grid-template-columns:1fr}
+  .modal-step[data-modal-step="3"] .modal-buttons .btn{width:100%}
+}

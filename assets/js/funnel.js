@@ -160,33 +160,6 @@
 
   const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 
-  function buildBrief() {
-    const areas = [...selectedServices].map((value) => '• ' + value).join('\n');
-    return [
-      'JAKUBDIGITAL — ZADÁNÍ POPTÁVKY',
-      '========================================',
-      '',
-      'Typ zákazníka / projektu:',
-      selectedSegment || 'Neuvedeno',
-      '',
-      'Oblasti zájmu:',
-      areas || 'Neuvedeno',
-      '',
-      'Co potřebuji vyřešit:',
-      getValue('modalMessage') || 'Bude upřesněno při rozhovoru.',
-      '',
-      'Termín:', getValue('modalTiming') || 'Neuvedeno',
-      'Rozpočtová představa:', getValue('modalBudget') || 'Neuvedeno',
-      '',
-      'Kontakt:',
-      'Jméno: ' + (getValue('modalName') || 'Neuvedeno'),
-      'Firma / organizace: ' + (getValue('modalCompany') || 'Neuvedeno'),
-      'E-mail: ' + (getValue('modalEmail') || 'Neuvedeno'),
-      'Telefon: ' + (getValue('modalPhone') || 'Neuvedeno'),
-      'Zdroj: ' + (getValue('modalSource') || 'Neuvedeno')
-    ].join('\n');
-  }
-
   function collectedPayload() {
     return {
       segment: selectedSegment,
@@ -204,17 +177,7 @@
     };
   }
 
-  function showResult(ok, message) {
-    $('#modalSummary').textContent = buildBrief();
-    const title = $('#resultTitle');
-    const lead = $('#resultLead');
-    if (ok) {
-      if (title) title.textContent = 'Zadání je odeslané.';
-      if (lead) lead.textContent = 'Díky. Ozvu se do 24 hodin — obvykle dřív. Souhrn si můžete zkopírovat nebo stáhnout.';
-    } else {
-      if (title) title.textContent = 'Zadání je připravené.';
-      if (lead) lead.textContent = message || 'Odeslání se nezdařilo. Zkuste to prosím znovu, nebo napište přímo na jakub@jakubdigital.cz.';
-    }
+  function showResult() {
     showStep(3);
   }
 
@@ -262,7 +225,7 @@
       let data = {};
       try { data = await response.json(); } catch {}
       if (response.ok && data.ok) {
-        showResult(true);
+        showResult();
       } else if (response.status === 429) {
         showSendError('Z jednoho zařízení už dnes přišlo víc poptávek.');
       } else if (response.status === 400) {
@@ -286,40 +249,5 @@
     setError('contactError');
   });
 
-  $('#modalBack3')?.addEventListener('click', () => showStep(2));
-
-  function downloadBrief() {
-    const blob = new Blob(['\uFEFF', buildBrief()], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = 'jakubdigital-zadani.txt';
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  $('#modalDownload')?.addEventListener('click', downloadBrief);
-  $('#modalCopy')?.addEventListener('click', async () => {
-    const text = buildBrief();
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const temporary = document.createElement('textarea');
-        temporary.value = text;
-        temporary.style.position = 'fixed';
-        temporary.style.opacity = '0';
-        document.body.appendChild(temporary);
-        temporary.select();
-        const copied = document.execCommand('copy');
-        temporary.remove();
-        if (!copied) throw new Error('Kopírování není dostupné.');
-      }
-      $('#modalCopy').textContent = 'Zkopírováno ✓';
-    } catch (error) {
-      $('#modalCopy').textContent = 'Kopírování se nezdařilo';
-    }
-  });
+  $('#modalDone')?.addEventListener('click', closeModal);
 })();
