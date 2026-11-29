@@ -505,7 +505,9 @@
     const problem = state.answers.find((item) => item.id === 'problem');
     const stateAnswer = state.answers.find((item) => item.id === 'state');
     if (!problem) return '';
-    let text = `Vyšlo to z toho, že ${problem.short}.`;
+    let text = '';
+    if (state.barrier === 'needsConsult') text += 'Překážkou je, že zatím nevíte, co přesně potřebujete. ';
+    text += `Vyšlo to z toho, že ${problem.short}.`;
     if (stateAnswer && stateAnswer.category && stateAnswer.category !== state.primary) {
       text += ` Souvisí to i s tím, že ${stateAnswer.short}.`;
     }
