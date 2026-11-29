@@ -1092,3 +1092,45 @@ body.modal-open .mobile-cta{display:none}
   .diag-preview .preview-step p{font-size:11.5px;line-height:1.45}
 }
 .mobile-cta.is-hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(130%)!important}
+
+/* ---------- Typy řešení: zarovnané karty a odkazy ---------- */
+.work-card{display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.work-card .work-content{display:flex;flex-direction:column;flex:1}
+.work-card .work-content h3{min-height:2.25em;text-wrap:balance}
+.work-card .work-content p{text-wrap:pretty}
+.work-card .work-link{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:color .2s ease,gap .2s ease}
+.work-card .work-link span{transition:transform .2s ease}
+.work-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(27,39,35,.10);border-color:rgba(236,100,68,.35)}
+.work-card:hover .work-link{color:var(--orange-dark)}
+.work-card:hover .work-link span{transform:translate(2px,-2px)}
+.work-card:focus-within{outline:2px solid var(--orange);outline-offset:3px}
+.work-card .work-link:focus-visible{outline:2px solid var(--orange-dark);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.work-card,.work-card .work-link,.work-card .work-link span{transition:none}.work-card:hover{transform:none}}
+
+/* ---------- Typy řešení: odlišné ilustrace ---------- */
+.work-window--catalog,.work-window--present{padding:9px}
+.window-toolbar{display:flex;gap:4px;margin:0 0 6px}
+.window-toolbar span{height:5px;border-radius:3px;background:#e6e1d4}
+.window-toolbar span:nth-child(1){width:26%}
+.window-toolbar span:nth-child(2){width:18%}
+.window-toolbar span:nth-child(3){width:12%;background:var(--orange);opacity:.55}
+.window-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.window-grid i{display:block;height:26px;border-radius:4px;background:#efe9dc}
+.window-grid i:nth-child(2){background:#e3ddcd}
+.window-grid i:nth-child(5){background:#e3ddcd}
+.window-pager{display:flex;gap:3px;justify-content:center;margin-top:6px}
+.window-pager span{width:12px;height:3px;border-radius:2px;background:#e6e1d4}
+.window-pager span:first-child{background:var(--orange);opacity:.5}
+.window-hero{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.wh-line{height:6px;border-radius:3px;background:#2c3a34;width:78%}
+.wh-line.short{width:52%;background:#cfc9b9}
+.wh-btn{width:34%;height:9px;border-radius:5px;background:var(--orange);opacity:.8;margin-top:2px}
+.window-photo{height:52px;border-radius:5px;background:linear-gradient(135deg,#e7e2d3,#d9d2bf)}
+.work-card:nth-child(3) .window-photo{background:linear-gradient(135deg,#e3e2ef,#d3d3e6)}
+.work-card:nth-child(2) .window-grid i{background:#f0e3d8}
+.work-card:nth-child(2) .window-grid i:nth-child(2),.work-card:nth-child(2) .window-grid i:nth-child(5){background:#e8d6c7}
+
+/* celá karta klikatelná (roztažený odkaz), text zůstává čitelný */
+.work-card{position:relative}
+.work-card .work-link{position:static}
+.work-card .work-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
