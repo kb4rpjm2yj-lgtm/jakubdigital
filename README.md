@@ -68,3 +68,10 @@ Pozn.: lokální server neumí extensionless URL (`/o-mne`), produkce ano.
 - Obsahová stránka ceníku jako samostatná URL neexistuje — ceník je sekce homepage `/#cenik`.
 
 © 2026 JakubDigital · Liberec
+
+## Administrace a data
+
+- `/admin` — zabezpečená administrace poptávek a diagnostických relací (heslo + podepsaná cookie).
+- Cloudflare D1 `jakubdigital-diag`, binding `DB`; tabulky `leads`, `diagnostic_sessions`, `admin_settings`, `login_attempts`.
+- API: `/api/diag` (anonymní relace), `/api/admin/login|stats|leads|delete|export|logout`.
+- Citlivé údaje (token, heslo) jsou mimo git v kořeni pracovního adresáře, nikdy v repozitáři.
