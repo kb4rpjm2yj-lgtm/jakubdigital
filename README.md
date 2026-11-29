@@ -75,3 +75,12 @@ Pozn.: lokální server neumí extensionless URL (`/o-mne`), produkce ano.
 - Cloudflare D1 `jakubdigital-diag`, binding `DB`; tabulky `leads`, `diagnostic_sessions`, `admin_settings`, `login_attempts`.
 - API: `/api/diag` (anonymní relace), `/api/admin/login|stats|leads|delete|export|logout`.
 - Citlivé údaje (token, heslo) jsou mimo git v kořeni pracovního adresáře, nikdy v repozitáři.
+
+
+## Stránky služeb a GEO vrstva
+
+- Stránky služeb: `/weby-a-digitalni-prezentace`, `/produktova-fotografie`, `/obsah-a-site`, `/ai-automatizace`, `/pece-o-web`.
+- GEO/SEO: `llms.txt` (přehled pro AI), `llms-full.txt` (osnovy stránek a článků), `robots.txt` s explicitním povolením AI crawlerů, `sitemap.xml` s lastmod.
+- Strukturovaná data: Organization, Person, WebSite, Service, OfferCatalog, FAQPage, BlogPosting, BreadcrumbList, ItemList.
+- Každý článek má „Rychlou odpověď“, FAQ (u pilířů), odkazy na služby a obousměrné související články.
+- Značka: `/img/logo-jd.svg`, `/favicon.svg`, PNG ikony, `favicon.ico`, `apple-touch-icon.png`.
