@@ -11,7 +11,8 @@ Osobní web Jakuba Málka (jakubdigital.cz) — externí digitální partner pro
 - `assets/css/content.css` — obsahové stránky (články, reference, služby, GDPR), scope `.page-content`.
 - `assets/fonts/*.woff2` — lokální variabilní fonty (latin + latin-ext), žádné externí Google Fonts.
 - `assets/js/site.js` — mobilní navigace, sticky CTA, zvýraznění aktuální stránky.
-- `assets/js/game.js` — diagnostická hra „30 sekund“ v2: problém → překážka → stav → adaptivní rozsah, skóre s jistotou výsledku, volitelná poptávka + odesílání na `/api/contact`.
+- `assets/js/game.js` — diagnostická hra „30 sekund“ v4: dva režimy (rychlá výzva 30 s / důkladná analýza), 14 položek s větvením, konstrukty, srážky důvěry, routing výsledku.
+- `assets/js/game-fx.js` — herní efekty (canvas částice, volitelný WebAudio zvuk, reduced motion).
 - `assets/js/track.js` — GA4 události (hra, funnel, zobrazení služeb).
 
 ## Struktura
