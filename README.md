@@ -15,7 +15,7 @@ Osobní web Jakuba Málka (jakubdigital.cz) — externí digitální partner pro
 
 ## Struktura
 
-- `index.html` — jednostránkový web (hero, služby, pro koho, fotografie, přístup, ceník „od“, poptávka, ukázky, péče, postup, FAQ, kontakt)
+- `index.html` — jednostránkový web (hero, služby, pro koho, produktová prezentace, přístup, ceník „od“, poptávka, ukázky, péče, postup, FAQ, kontakt)
 - `rezervace-a-portaly.html`, `obsah-a-site.html`, `geo.html`, `tvorba-webu-liberec.html`, `o-mne.html` — obsahové stránky
 - `reference-*.html` — reference; `clanky/` — 16 článků + rozcestník
 - `gdpr.html`, `404.html`
@@ -51,7 +51,7 @@ Pozn.: lokální server neumí extensionless URL (`/o-mne`), produkce ano.
 ## Ceny (na webu jako „od“)
 
 - Web a digitální prezentace — od 18 900 Kč (3–5 stránek 26 900, 5–7 stránek 36 900)
-- Fotografie a video — od 3 900 Kč
+- Produktová fotografie — od 3 900 Kč
 - Obsah a komunikace — od 6 900 Kč/měs
 - GEO audit — od 6 900 Kč, monitoring 2 900 Kč/měs
 - Rezervace a portály — od 4 900 Kč, portál od 19 900 Kč (pilot 14 900 Kč)
