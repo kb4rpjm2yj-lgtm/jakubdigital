@@ -35,6 +35,15 @@
   // Sticky CTA na mobilu — objeví se po opuštění úvodní obrazovky
   const stickyCta = document.querySelector('.mobile-cta');
   const hero = document.querySelector('.hero');
+
+  // …a schová se, když je na obrazovce herní sekce (má vlastní CTA)
+  const diagSection = document.getElementById('poptavka');
+  if (stickyCta && diagSection && 'IntersectionObserver' in window) {
+    const diagObserver = new IntersectionObserver((entries) => {
+      stickyCta.classList.toggle('is-hidden', entries[0].isIntersecting);
+    }, { threshold: 0.25 });
+    diagObserver.observe(diagSection);
+  }
   if (stickyCta && hero && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       stickyCta.classList.toggle('is-visible', !entries[0].isIntersecting);

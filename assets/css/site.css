@@ -1077,3 +1077,18 @@ body.modal-open .mobile-cta{display:none}
 .diag-chip span{font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#4b5a3c}
 .diag-chip strong{font-family:var(--display);font-weight:750;font-size:15px;line-height:1.15;letter-spacing:-.02em}
 @media (max-width:520px){.diag-chip{display:flex;width:100%}}
+
+/* ---------- mobil: herní sekce musí být jeden sloupec (přebít .diag-panel) ---------- */
+@media (max-width:760px){
+  .funnel-panel.diag-panel{grid-template-columns:1fr;min-height:0}
+  .diag-intro{min-height:0;padding:26px 20px 22px}
+  .diag-big{font-size:clamp(48px,14vw,68px);margin-bottom:10px}
+  .diag-intro h2{font-size:clamp(27px,7.6vw,34px);line-height:1.03}
+  .diag-intro p{font-size:13px;line-height:1.5}
+  .funnel-preview.diag-preview{justify-content:flex-start;padding:20px 16px;margin:0 8px 8px}
+  .diag-preview .preview-steps{margin-bottom:14px}
+  .diag-preview .preview-step{padding:10px 0}
+  .diag-preview .preview-step h3{font-size:15px}
+  .diag-preview .preview-step p{font-size:11.5px;line-height:1.45}
+}
+.mobile-cta.is-hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(130%)!important}
