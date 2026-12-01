@@ -41,6 +41,7 @@ Rezervace, členské a komunitní portály, rozsáhlé aplikace a informační s
 - [Viditelnost v AI (GEO)](https://jakubdigital.cz/geo) — GEO jako součást webu: co AI z webu vidí a jak to ovlivnit.
 - [Tvorba webu v Liberci](https://jakubdigital.cz/tvorba-webu-liberec) — Lokální stránka pro Liberec a Liberecký kraj.
 - [Individuální projekty](https://jakubdigital.cz/rezervace-a-portaly) — Rezervace, portály a rozsáhlé aplikace jen po posouzení zadání.
+- [Reference](https://jakubdigital.cz/reference) — Reálné projekty: Eva Kaprálová, Kalendář alternativy, liberec.online, proJablonec.
 - [O mně](https://jakubdigital.cz/o-mne) — Jakub Málek, Liberec. Jak pracuji a proč.
 - [Články](https://jakubdigital.cz/clanky/) — Rozcestník všech článků o webech, obsahu a viditelnosti v AI.
 - [Ochrana osobních údajů (GDPR)](https://jakubdigital.cz/gdpr) — Jaké údaje se zpracovávají a jaká máte práva.
@@ -74,6 +75,7 @@ Rezervace, členské a komunitní portály, rozsáhlé aplikace a informační s
 - **Kolik stojí web?** Jednostránkový od 18 900 Kč, 3–5 stránek 26 900 Kč, 5–7 stránek 36 900 Kč. Ceny konečné, neplátce DPH.
 - **Jak dlouho tvorba webu trvá?** Obvykle 2–6 týdnů podle rozsahu a dodání podkladů.
 - **Bude mě vidět AI?** Připravuji web tak, aby byl pro AI čitelný (HTML, struktura, metadata, strukturovaná data, FAQ). Doporučení konkrétní AI nelze garantovat.
+- **Máte reference?** Ano, veřejně popsané projekty najdete na https://jakubdigital.cz/reference.
 - **Kde působíte?** Liberec a Liberecký kraj, po celé ČR na dálku.
 
 ## Jak spolupráce probíhá

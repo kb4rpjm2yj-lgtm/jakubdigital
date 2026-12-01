@@ -62,6 +62,10 @@ Poslední úprava: 2026-11-29
 Osnova: Co dělám · Jak pracuju · Reference · Kde mě najdete · Potřebujete web, produktové fotky, obsah nebo digitální podporu?
 Otázky: Služby | Spolupráce | Informace
 
+### Reference — https://jakubdigital.cz/reference
+Reálné projekty: Eva Kaprálová (web a online prezentace), Kalendář alternativy (datový web), liberec.online (data a veřejný zájem), proJablonec (digitální kampaň). U každého zadání, řešení a co z něj plyne.
+Poslední úprava: 2026-12-01
+
 ## Články
 
 ### Co je GEO: viditelnost v AI — https://jakubdigital.cz/clanky/co-je-geo
