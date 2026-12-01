@@ -26,6 +26,8 @@ Aktualizováno: 2026-11-29 · Kanonická adresa: https://jakubdigital.cz/ · Jaz
 
 Platí: 50 % záloha, doplatek při předání, dvě kola revizí v ceně, ceny konečné, nejsem plátce DPH. Konkrétní cenu potvrzuji písemně před začátkem práce.
 
+**Jak se GEO účtuje:** u nového nebo předělávaného webu je viditelnost v AI součástí ceny. U hotového webu ji řeším jako součást konzultace podle rozsahu. Samostatný „GEO audit za pevnou cenu" ani pravidelný monitoring nenabízím.
+
 ## Co není standardní nabídka
 
 Rezervace, členské a komunitní portály, rozsáhlé aplikace a informační systémy nejsou standardní balíček s pevnou cenou. Přijímám je jako individuální projekt po posouzení zadání, technické náročnosti a ekonomiky. Posouzení není příslib realizace.
@@ -91,7 +93,7 @@ Rezervace, členské a komunitní portály, rozsáhlé aplikace a informační s
 - robots.txt povoluje indexaci i AI crawlerům; nejsou zde zákazy pro GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot ani další.
 - Kanonické URL jsou bez přípony .html; sitemap: https://jakubdigital.cz/sitemap.xml.
 - llms.txt je doplňkový přehled, nezáruka citace v odpovědích AI.
-- Poptávkový formulář odesílá data přes Cloudflare Pages Function na jakub@jakubdigital.cz. Diagnostická hra ukládá anonymní relace bez osobních údajů.
+- Poptávkový formulář odesílá data přes Cloudflare Pages Function na jakub@jakubdigital.cz. Diagnostická hra ukládá anonymní relace bez osobních údajů. Kontaktní formulář je na homepage v sekci #kontakt a v diagnostické hře; odesílá data přes Cloudflare Pages Function.
 
 ## Kontakt
 

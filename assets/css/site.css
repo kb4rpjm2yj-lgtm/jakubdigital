@@ -1185,3 +1185,31 @@ body.modal-open .mobile-cta{display:none}
 .page-content .teaser-card .teaser-meta{color:var(--orange-dark)}
 .page-content .teaser-card .teaser-link{color:var(--orange-dark)}
 .page-content .teaser-card:hover .teaser-link{color:var(--orange)}
+
+/* ---------- kontaktní formulář na homepage ---------- */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.contact-copy h2{font-size:clamp(30px,3.6vw,46px);line-height:1.02;letter-spacing:-.045em}
+.contact-copy p{font-size:15px;color:var(--muted);line-height:1.65;max-width:44ch;margin:16px 0 22px}
+.contact-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.contact-list li{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:13.5px;border-top:1px solid var(--line);padding-top:10px}
+.contact-list strong{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:850;padding-top:2px}
+.contact-list a{color:var(--orange-dark);text-decoration:none}
+.contact-list a:hover{text-decoration:underline}
+.contact-form{background:#fffefa;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.contact-form .field{margin-bottom:12px}
+.contact-form .field:nth-of-type(3),.contact-form .field:nth-of-type(4),.contact-form .consent-row,.contact-form .form-status,.contact-form .btn,.contact-form .contact-fine,.contact-form .contact-noscript{grid-column:1/-1}
+.contact-form .field label .field-note{color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
+.contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-form .consent-row{margin:2px 0 8px}
+.contact-form .btn-block{width:100%;justify-content:center}
+.contact-form .contact-fine{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+.contact-form .contact-noscript{font-size:12.5px;margin:8px 0 0;color:#8f1d17}
+.contact-form .form-status.success{background:#eef5e4;border:1px solid #cfe0b4;color:#33511f}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr;gap:26px}.contact-form{grid-template-columns:1fr;padding:18px}}
+
+/* ---------- případové studie: výsledek v kostce ---------- */
+.case-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 26px}
+.case-stats div{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.case-stats b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.case-stats span{display:block;font-size:11px;color:var(--muted);line-height:1.4;margin-top:3px}
+@media (max-width:560px){.case-stats{grid-template-columns:1fr;gap:8px}}
